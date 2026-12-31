@@ -1,0 +1,161 @@
+{
+  "$comment": "The course catalog for the reading pack. A course whose id is in courses/index.js shows as released by itself; never type \"released\". AvioWeave Public School is a working codename, not yet confirmed by Lewis.",
+  "statuses": {
+    "released": "Released",
+    "building": "Building",
+    "planned": "Coming soon",
+    "considering": "Considering",
+    "bonus": "Bonus"
+  },
+  "sections": [
+    {
+      "id": "curriculum",
+      "title": "Courses",
+      "line": "The courses in teaching order.",
+      "plannedLine": "Next on the list."
+    }
+  ],
+  "groups": [
+    {
+      "slug": "by-band",
+      "title": "Virginia English/Reading SOL, by grade band",
+      "order": 1,
+      "art": null,
+      "line": "What Virginia's 2024 English Standards of Learning expect, grouped elementary / middle / high -- study aid only, sourced live from VDOE."
+    },
+    {
+      "slug": "ladder",
+      "title": "The test-out ladder",
+      "order": 2,
+      "art": null,
+      "line": "One climb from Kindergarten to 12th grade. Start anywhere; it finds where you place."
+    },
+    {
+      "slug": "ged",
+      "title": "GED preparation",
+      "order": 3,
+      "art": null,
+      "line": "GED Reasoning Through Language Arts, sourced live from GED Testing Service's own assessment targets."
+    }
+  ],
+  "paths": [
+    {
+      "id": "reading-study",
+      "title": "Virginia reading/language-arts study aid, K-12 and GED",
+      "line": "The topics a K-12 student, an adult learner or a GED candidate runs into (study aid only; this does not issue any credential or satisfy any required assessment).",
+      "courses": [
+        "va-sol-elementary",
+        "va-sol-middle",
+        "va-sol-high",
+        "test-out-ladder",
+        "ged-rla-reasoning"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "va-sol-elementary",
+      "title": "Elementary reading (K-5 Virginia SOL)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "by-band",
+      "summary": "Story sequence and literal questions through main idea, context clues and commas in a series -- a sample across Virginia's K-5 English Standards of Learning (2024).",
+      "notes": "",
+      "cover": [
+        "Retelling a story in order (Kindergarten)",
+        "Literal who/what/where questions (Kindergarten)",
+        "Central conflict and resolution (Grade 3)",
+        "Main idea of a paragraph (Grade 3)",
+        "Figurative language and text structure (Grade 5)"
+      ],
+      "related": ["test-out-ladder"],
+      "sources": [
+        "Virginia Department of Education, English Standards of Learning for Virginia Public Schools (March 2024)"
+      ],
+      "art": false
+    },
+    {
+      "id": "va-sol-middle",
+      "title": "Middle school reading (6-8 Virginia SOL)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "by-band",
+      "summary": "Internal/external conflict, tracing an argument's claims, connotation vs. denotation and sentence types -- a sample across Virginia's 6-8 English Standards of Learning (2024).",
+      "notes": "",
+      "cover": [
+        "Internal vs. external conflict (Grade 6)",
+        "Tracing an argument's claims (Grade 6)",
+        "Analyzing theme development (Grade 7)",
+        "Connotation vs. denotation (Grade 7)",
+        "Avoiding comma splices and run-ons (Grade 7)"
+      ],
+      "related": ["va-sol-elementary", "va-sol-high", "test-out-ladder"],
+      "sources": [
+        "Virginia Department of Education, English Standards of Learning for Virginia Public Schools (March 2024)"
+      ],
+      "art": false
+    },
+    {
+      "id": "va-sol-high",
+      "title": "High school reading/language arts (9-12 Virginia SOL)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "by-band",
+      "summary": "Rhetorical appeals, active/passive voice, literary devices, nuanced vocabulary and clause types -- a sample across Virginia's high school English Standards of Learning (2024).",
+      "notes": "",
+      "cover": [
+        "Ethos, logos, pathos (Grade 9)",
+        "Active and passive voice (Grade 9)",
+        "Literary devices: paradox (Grade 10)",
+        "Nuances among synonyms (Grade 11)",
+        "Cumulative impact of word choice (Grade 12)"
+      ],
+      "related": ["va-sol-middle", "test-out-ladder", "ged-rla-reasoning"],
+      "sources": [
+        "Virginia Department of Education, English Standards of Learning for Virginia Public Schools (March 2024)"
+      ],
+      "art": false
+    },
+    {
+      "id": "test-out-ladder",
+      "title": "Reading test-out ladder (K-12)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "ladder",
+      "summary": "One rising climb strung from items across the K-5, 6-8 and 9-12 banks, so a learner finds exactly where they place instead of a single pass/fail grade check.",
+      "notes": "Reuses the elementary/middle/high item banks; adds no new facts of its own.",
+      "cover": [
+        "Starts at Kindergarten-level story sequencing",
+        "Climbs through conflict, theme and claims",
+        "Reaches rhetorical appeals and word choice by the top rung",
+        "Shows your reached stage, not a grade"
+      ],
+      "related": ["va-sol-elementary", "va-sol-middle", "va-sol-high"],
+      "sources": [
+        "Virginia Department of Education, English Standards of Learning for Virginia Public Schools (March 2024)"
+      ],
+      "art": false
+    },
+    {
+      "id": "ged-rla-reasoning",
+      "title": "GED Reasoning Through Language Arts (RLA)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "ged",
+      "summary": "Reading comprehension, author's purpose and standard-English editing in GED Testing Service's own assessment-target codes, reusing high-school-tier items where the skill already overlaps.",
+      "notes": "Per the same guide, 75% of RLA test texts are informational, 25% literary; the test covers close reading, clear writing and editing/standard English conventions.",
+      "cover": [
+        "Comprehending explicit main ideas (R.2.1)",
+        "Determining an author's purpose (R.6.1)",
+        "Subject-verb and pronoun agreement (L.1.2, L.1.3)",
+        "Word meaning in context (R.4.1)",
+        "Rhetorical appeals (R.6.4, reused from the high-school bank)"
+      ],
+      "related": ["va-sol-high"],
+      "sources": [
+        "GED Testing Service, Assessment Guide for Educators: Reasoning Through Language Arts"
+      ],
+      "art": false
+    }
+  ]
+}

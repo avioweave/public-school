@@ -1,4 +1,4 @@
-# AvioWeave Public School: Math
+# AvioWeave Public School: Math & Reading/Language Arts
 
 > **Working codename \u2014 not yet confirmed by Lewis Moten.** "AvioWeave Public School" follows this
 > repo's own `project-naming` convention (namespace-qualified under `avioweave/`, lighter vetting,
@@ -9,8 +9,8 @@
 ![AvioWeave Public School social preview: a math badge on a dark background](docs/social-preview-640.jpg)
 
 **A study aid for what Virginia's Standards of Learning (SOL), the GED exam and a homeschool
-achievement test actually expect in math \u2014 never actual educational material, a classroom
-substitute, or a test substitute.** Built on the same drill engine as
+achievement test actually expect in math and reading/language arts \u2014 never actual educational
+material, a classroom substitute, or a test substitute.** Built on the same drill engine as
 [AvioWeave Ground School](https://github.com/avioweave/ground-school) (flight training),
 [AvioWeave Boating School](https://github.com/avioweave/boating-school) (boating safety) and
 [AvioWeave Driving School](https://github.com/avioweave/driving-school) (driver licensing). Each
@@ -29,10 +29,13 @@ fetched live (not from memory) and the real standard/assessment-target code behi
 [Ground School](https://github.com/avioweave/ground-school) pulled a generic "packs drive the
 page" course engine out of its aviation-only code; [Boating School](https://github.com/avioweave/boating-school)
 and [Driving School](https://github.com/avioweave/driving-school) proved it generalizes to
-unrelated subjects. This repo is the first slice of a planned academic-study-aid family, scoped in
-`avioweave/avioweave`'s `PUBLIC-EDUCATION-PLAN.md`: Math now; Reading/Language Arts, Science and
-History/Social Science queued next, along with the full GED 4-subject set and a VA
-homeschool-annual-assessment practice track.
+unrelated subjects. This repo is the first two slices of a planned academic-study-aid family,
+scoped in `avioweave/avioweave`'s `PUBLIC-EDUCATION-PLAN.md`: Math and Reading/Language Arts now;
+Science and History/Social Science queued next, along with the full GED 4-subject set and a VA
+homeschool-annual-assessment practice track. Reading/Language Arts is the second subject built
+because Virginia's homeschool annual-assessment exemption (Code of Virginia \u00a7 22.1-254.1)
+requires a nationally-normed achievement test or evaluator letter covering core subjects, and
+reading/language arts plus math are exactly those two core subjects.
 
 **This repo's `src/` and `vendor/` folders are copies of the shared engine, not a dependency yet.**
 A fix or feature added to one engine copy has to be ported to the others by hand until the planned
@@ -77,16 +80,48 @@ reusing four high-school-tier items where the skill already overlaps and adding 
 skills the high-school sample doesn't already cover (unit rates, percent word problems, area,
 mean, linear word problems, inequalities).
 
+## Reading/Language Arts courses (`packs/reading/`, `?pack=reading`)
+
+Same engine, same pattern, a second subject pack alongside Math. The site defaults to Math;
+add `?pack=reading` to the address to open this one.
+
+### Elementary reading (K-5 Virginia SOL) \u2014 `va-sol-elementary`
+
+Story sequence and literal questions through main idea, context clues and commas in a series \u2014 a
+sample across Kindergarten, Grade 3 and Grade 5 (not every grade in the band).
+
+### Middle school reading (6-8 Virginia SOL) \u2014 `va-sol-middle`
+
+Internal/external conflict, tracing an argument's claims, connotation vs. denotation and sentence
+types \u2014 a sample across Grade 6 and Grade 7.
+
+### High school reading/language arts (9-12 Virginia SOL) \u2014 `va-sol-high`
+
+Rhetorical appeals (ethos/logos/pathos), active/passive voice, literary devices (paradox),
+nuanced vocabulary and clause types \u2014 a sample across grades 9 through 12.
+
+### Reading test-out ladder (K-12) \u2014 `test-out-ladder`
+
+Same idea as the math ladder: one rising climb strung from the three reading courses above (stage
+1 = K, stage 2 = 3-5, stage 3 = 6-8, stage 4 = 9-12). Adds no new facts of its own.
+
+### GED Reasoning Through Language Arts (RLA) \u2014 `ged-rla-reasoning`
+
+GED Testing Service's own assessment-target codes (R.x reading, W.x writing, L.x language/editing),
+reusing four high-school-tier items where the skill already overlaps and adding six new items for
+skills the high-school sample doesn't already cover (main-idea comprehension, author's purpose,
+subject-verb/pronoun agreement, word meaning in context, standard English conventions).
+
 ## Roadmap (not built yet)
 
-Per `PUBLIC-EDUCATION-PLAN.md`: Reading/Language Arts, Science, and History/Social Science by VA
-SOL grade band; the full GED 4-subject set (Reasoning Through Language Arts, Science, Social
-Studies); a VA homeschool annual-assessment practice track (reading/language arts + math only,
-styled after a nationally-normed achievement test's format); cross-links to Blue Ridge Technical
-Center / CTE pathways already covered by sibling repos (automotive \u2192 `driving-school`, etc); and
-an "age mode" concept for the shared drill engine itself, since a 2nd-grader learning phonics needs
-different pacing/feedback than an adult GED learner \u2014 flagged as a genuine new engine capability,
-not something any existing course already has.
+Per `PUBLIC-EDUCATION-PLAN.md`: Science and History/Social Science by VA SOL grade band; the full
+GED 4-subject set (Science, Social Studies -- Mathematical Reasoning and RLA are built); a VA
+homeschool annual-assessment practice track (reading/language arts + math only, styled after a
+nationally-normed achievement test's format); cross-links to Blue Ridge Technical Center / CTE
+pathways already covered by sibling repos (automotive \u2192 `driving-school`, etc); and an "age mode"
+concept for the shared drill engine itself, since a 2nd-grader learning phonics needs different
+pacing/feedback than an adult GED learner \u2014 flagged as a genuine new engine capability, not
+something any existing course already has.
 
 ## Files duplicated from the other AvioWeave schools (to collapse into a shared dependency later)
 
@@ -107,10 +142,11 @@ Copied as-is from `avioweave/driving-school` (itself copied from `avioweave/boat
 - `docs/COURSE-API.md`, `docs/BUILD-YOUR-OWN.md` \u2014 the course-authoring and pack-authoring guides
   (lightly adapted for this repo's pack id).
 
-**Written new for this repo:** `packs/math/` (pack, catalog, all five courses and their tests),
-`test/pack.test.mjs` (adapted word-leak regex for this pack's terms), `test/pack-browser.mjs` and
-`scripts/test.mjs` (adapted for this repo's courses), `icon.svg`, `docs/SOURCES.md`,
-`docs/social-preview*.jpg`, this README, the footer disclaimer in `index.html`.
+**Written new for this repo:** `packs/math/` and `packs/reading/` (pack, catalog, all five courses
+each and their tests), `test/pack.test.mjs` (adapted word-leak regex for this pack's terms),
+`test/pack-browser.mjs` and `scripts/test.mjs` (pack-agnostic: walks every pack listed in
+`packs/index.json`), `icon.svg`, `docs/SOURCES.md`, `docs/social-preview*.jpg`, this README, the
+footer disclaimer in `index.html`.
 
 ## Build your own training pack
 
@@ -131,7 +167,7 @@ python3 -m http.server 8000      # or any static file server
 npm test                                           # unit tests: pack manifests + every course's facts and contract
 npm run test:course -- va-sol-elementary           # + a course's own browser suite (needs Playwright + Chromium)
 npm run test:framework                             # the platform suite (packs, rounds, breaks, Progress) on the starter pack
-npm run test:all                                   # everything
+npm run test:all                                   # everything, every pack
 ```
 
 MIT licensed (see [LICENSE](LICENSE)). **Study aid only \u2014 not a substitute for school, a diploma,

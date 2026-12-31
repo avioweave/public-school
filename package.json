@@ -1,7 +1,7 @@
 {
   "name": "@avioweave/public-school",
   "version": "0.1.0",
-  "description": "AvioWeave Public School (working codename, not yet confirmed by Lewis Moten). A browser study aid for what Virginia's Standards of Learning, the GED exam and a homeschool achievement test actually expect: Math now, with Reading/Language Arts, Science and History/Social Science planned. Part of the AvioWeave family. Study aid only -- not a substitute for school, a diploma, the GED exam, or any required assessment.",
+  "description": "AvioWeave Public School (working codename, not yet confirmed by Lewis Moten). A browser study aid for what Virginia's Standards of Learning, the GED exam and a homeschool achievement test actually expect: Math and Reading/Language Arts now, with Science and History/Social Science planned. Part of the AvioWeave family. Study aid only -- not a substitute for school, a diploma, the GED exam, or any required assessment.",
   "type": "module",
   "files": [
     "src/",
@@ -24,6 +24,8 @@
   "keywords": [
     "avioweave",
     "math",
+    "reading",
+    "language-arts",
     "virginia-sol",
     "standards-of-learning",
     "ged",

@@ -108,3 +108,89 @@ nationally-normed test, the GED exam itself, or school.
 **This site is a study aid only. It is not a substitute for school, a diploma, the GED exam, or any
 required assessment.** Standards and assessment targets change; always confirm current requirements
 with VDOE, GED Testing Service, or your own school division before relying on anything here.
+
+## Elementary reading (K-5 Virginia SOL) — `packs/reading/courses/va-sol-elementary/`
+
+Sourced live (fetched Dec 2026, not from memory) from the Virginia Department of Education's own
+published document: **"English Standards of Learning for Virginia Public Schools" (March 2024)**,
+adopted by the Virginia Board of Education on March 28, 2024. This 2024 revision replaced the 2017
+English SOL and restructured every grade's standards under new strand codes (Reading Literary Text
+`RL`, Reading Informational Text `RI`, Reading and Vocabulary `RV`, Writing `W`, Language Usage
+`LU`, Foundations for Reading `FFR`, Communication `C`, Research `R`). Index page:
+https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/english-reading-literacy/standards-of-learning
+(the PDF itself sits behind that department's document host; a Wayback Machine snapshot taken
+2026-02-23 was used to read it, since the live host returned an HTML redirect to an automated fetch
+during this work — the text matches VDOE's own published March 2024 standards, document ID
+53643/638499760936600000). Items sample Kindergarten, Grade 3 and Grade 5, not every grade in the
+band:
+
+- **K.RL.1** — retelling a familiar story in sequential order (beginning, middle, end).
+- **K.RI.1** — asking and answering literal (who, what, when, where) questions about a text.
+- **3.RL.1** — identifying a story's central conflict and resolution.
+- **3.RI.1** — determining the main idea of a multi-paragraph text.
+- **3.RV.1** — using strategies to infer word meanings from context.
+- **3.LU.2** — using commas correctly in a series.
+- **5.RL.2** — analyzing an author's use of figurative language (e.g., simile).
+- **5.RI.2** — describing a text's organizational pattern (cause/effect, compare/contrast, etc.).
+- **5.RV.1** — using Greek and Latin roots/affixes to determine word meaning.
+- **5.LU.1** — using adverbs of time, frequency, degree and certainty.
+
+## Middle school reading (6-8 Virginia SOL) — `packs/reading/courses/va-sol-middle/`
+
+Same source document as above. Items sample Grade 6 and Grade 7:
+
+- **6.RL.1** — differentiating internal vs. external conflict in a story.
+- **6.RI.1** — tracing an argument's claims, distinguishing those supported by evidence.
+- **6.RV.1** — explaining figurative language: simile, hyperbole, metaphor, personification.
+- **6.LU.2** — punctuating dialogue and direct quotations.
+- **7.RL.1** — describing stated/implied themes and analyzing their development.
+- **7.RL.2** — analyzing how an author's style develops tone.
+- **7.RI.1** — tracing an argument's claims and assessing evidence relevance.
+- **7.RV.1** — distinguishing nuances among connotations of similar-denotation words.
+- **7.LU.1** — constructing simple, compound, complex and compound-complex sentences.
+- **7.LU.2** — avoiding comma splices and run-on sentences.
+
+## High school reading/language arts (9-12 Virginia SOL) — `packs/reading/courses/va-sol-high/`
+
+Same source document, sampling grades 9 through 12 (each grade's body of literature standards are
+explicitly "interchangeable" per the document's own note on grades 10-12):
+
+- **9.RI.2** — analyzing rhetorical devices that create ethos, logos and pathos.
+- **9.LU.1** — using active and passive voice appropriately.
+- **10.RL.2** — analyzing literary devices including allusion, allegory and paradox.
+- **10.LU.2** — applying the rules for using a colon, including introducing a list.
+- **11.RV.1** — analyzing nuances in meaning among words with similar denotations.
+- **11.RI.1** — evaluating the relevance and quality of an author's claims and evidence.
+- **12.RI.2** — analyzing the cumulative impact of word choice on meaning, attitude and mood.
+- **12.LU.1** — using independent, dependent, noun, relative and adverbial clauses.
+
+## Reading test-out ladder (K-12) — `packs/reading/courses/test-out-ladder/`
+
+Adds no new facts: every item is the exact same object (same id, same SOL citation) reused from
+the elementary, middle or high-school course above, strung into one rising climb (stage 1 = K,
+stage 2 = 3-5, stage 3 = 6-8, stage 4 = 9-12). See those three courses' entries above for sourcing.
+
+## GED Reasoning Through Language Arts (RLA) — `packs/reading/courses/ged-rla-reasoning/`
+
+Sourced live (fetched Dec 2026, not from memory) from GED Testing Service's own published
+**"Assessment Guide for Educators: Reasoning Through Language Arts (RLA)"** (June 2016 edition):
+https://www.ged.com/content/dam/websites/ged/resources/en/assessment-guide-for-educators-rla.pdf
+(fetched directly; GED's edge network did not block this particular document during this work).
+Appendix B of that guide lists the reporting-category reference codes: R.1-R.9 (reading), W.1-W.3
+(writing/extended response), L.1-L.2 (language/editing). Per the same guide, the RLA test's own
+content specifications are: 75% of test texts are informational (including workplace contexts),
+25% are literary; the test covers three essential skills — close reading, clear writing, and
+editing/understanding standard written English in context.
+
+Four items are reused from the high-school bank (same question/answer, tagged with the GED code
+whose skill it overlaps): `read-high-rhetoric` (GED R.6.4, rhetorical techniques), `read-high-evidence`
+(GED R.8.3, evaluating relevance/sufficiency of evidence), `read-high-clauses` (GED L.1.6, parallelism
+and subordination/coordination), `read-high-connotation` (GED R.4.2, how word choice affects meaning
+or tone). Six items are written new for skills the high-school sample doesn't already cover:
+
+- **R.2.1** — comprehending explicit details and main ideas in a text.
+- **R.6.1** — determining an author's point of view or purpose.
+- **L.1.2** — editing to correct subject-verb agreement errors.
+- **L.1.3** — editing to correct pronoun-antecedent agreement errors.
+- **R.4.1** — determining the meaning of words/phrases as used in a text.
+- **W.3** — writing clearly with sufficient command of standard English conventions.

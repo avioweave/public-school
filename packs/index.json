@@ -3,6 +3,7 @@
   "default": "math",
   "packs": {
     "math": "packs/math/pack.json",
+    "reading": "packs/reading/pack.json",
     "starter": "templates/starter-pack/pack.json"
   }
 }

@@ -1,16 +1,18 @@
 #!/usr/bin/env node
-// Public School test runner (math pack). Copied from driving-school: serves
+// Public School test runner (every pack). Copied from driving-school: serves
 // the checkout itself, runs unit tests and every *.browser.mjs suite with
-// one Chromium.
+// one Chromium. Pack-agnostic: it reads packs/index.json and walks each
+// listed pack's own courses/ folder (the starter pack is skipped -- it has
+// no browser suites of its own), so adding a pack needs no edit here.
 //
 //   npm run test:course     -- va-sol-elementary    one course's own browser suite + unit tests
 //   npm run test:framework                          the platform (pack-browser) suite
-//   npm run test:all                                unit + every browser suite
+//   npm run test:all                                unit + every browser suite, every pack
 //   npm run test:live       [-- va-sol-elementary]   after a release: against the live Pages URL
 //
 // Options: --base URL, --shots DIR, --out DIR, --no-unit.
 import { spawn } from 'node:child_process';
-import { readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
@@ -52,10 +54,19 @@ async function main() {
 
   const suiteFiles = [];
   if (mode === 'course' || mode === 'all' || mode === 'live') {
-    const ALL_COURSES = ['va-sol-elementary', 'va-sol-middle', 'va-sol-high', 'test-out-ladder', 'ged-math-reasoning'];
-    const courseIds = ids.length ? ids : (mode === 'all' ? ALL_COURSES : []);
-    for (const id of courseIds) {
-      const dir = join(REPO, 'packs/math/courses', id);
+    const registry = JSON.parse(readFileSync(join(REPO, 'packs/index.json'), 'utf8'));
+    const packDirs = Object.entries(registry.packs)
+      .filter(([id]) => id !== 'starter')
+      .map(([, path]) => join(REPO, path, '..', 'courses'));
+    const courseDirs = [];
+    for (const coursesDir of packDirs) {
+      let names;
+      try { names = readdirSync(coursesDir).filter((n) => !n.endsWith('.js')); } catch { continue; }
+      for (const id of names) courseDirs.push(join(coursesDir, id));
+    }
+    const wanted = ids.length ? new Set(ids) : null;
+    for (const dir of courseDirs) {
+      if (wanted && !wanted.has(dir.split('/').pop())) continue;
       try { for (const n of readdirSync(dir)) if (n.endsWith('.browser.mjs')) suiteFiles.push(join(dir, n)); } catch { /* none */ }
     }
   }

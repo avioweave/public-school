@@ -30,6 +30,13 @@ test('the math pack keeps its own progress storage id and export format', () => 
   assert.equal(m.storage.format, 'avioweave-public-school-math-progress');
 });
 
+test('the reading pack keeps its own progress storage id, apart from math', () => {
+  const m = json(REGISTRY.packs.reading);
+  assert.equal(m.storage.id, 'avioweave-public-school-reading');
+  assert.equal(m.storage.format, 'avioweave-public-school-reading-progress');
+  assert.notEqual(m.storage.id, json(REGISTRY.packs.math).storage.id);
+});
+
 test('every course in the math pack\'s catalog cites a real VA SOL or GED assessment-target source', () => {
   const cat = json('packs/math/catalog.json');
   for (const c of cat.courses) assert.ok(c.sources && c.sources.length >= 1, `${c.id} has a source`);
