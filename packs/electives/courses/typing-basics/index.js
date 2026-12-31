@@ -25,19 +25,19 @@
 // copied as-is into another pack.
 
 export const ITEMS = [
-  { id: 'home-row', title: 'Home row (ASDF JKL;)', short: 'HR', minAccuracy: 85,
+  { id: 'home-row', title: 'Home row (ASDF JKL;)', label: 'Home row (ASDF JKL;)', short: 'HR', minAccuracy: 85,
     intro: 'The home row is where every touch typist\u2019s fingers rest: left hand on A S D F, right hand on J K L ;. Each finger always returns here between keys, without looking at the keyboard.',
     passage: 'asdf jkl; asdf jkl; fjfj dkdk slsl a;a; sad lad flask dallas fall jalal' },
-  { id: 'top-row', title: 'Top row (QWERTY)', short: 'TR', minAccuracy: 82,
+  { id: 'top-row', title: 'Top row (QWERTY)', label: 'Top row (QWERTY)', short: 'TR', minAccuracy: 82,
     intro: 'The top row sits just above home row: Q W E R T Y U I O P. Reach up from home row and back, one finger at a time, without moving your wrists.',
     passage: 'qwer tyui op qwer tyui op quiet write type your wet rope tower quote' },
-  { id: 'bottom-row', title: 'Bottom row (ZXCVBNM)', short: 'BR', minAccuracy: 80,
+  { id: 'bottom-row', title: 'Bottom row (ZXCVBNM)', label: 'Bottom row (ZXCVBNM)', short: 'BR', minAccuracy: 80,
     intro: 'The bottom row sits just below home row: Z X C V B N M. It is the row learners find hardest at first, since the stretch down is less natural than reaching up.',
     passage: 'zxcv bnm, zxcv bnm, can vex man zoom box van exam zinc climb next cave' },
-  { id: 'common-words', title: 'Common short words', short: 'CW', minAccuracy: 88,
+  { id: 'common-words', title: 'Common short words', label: 'Common short words', short: 'CW', minAccuracy: 88,
     intro: 'Fluent typing means typing whole common words as a single motion, not letter by letter. These are some of the shortest, most frequent words in English.',
     passage: 'the and you that was for are with his they this have from one had word' },
-  { id: 'speed-sprint', title: 'Speed & accuracy sprint', short: 'SS', minAccuracy: 90,
+  { id: 'speed-sprint', title: 'Speed & accuracy sprint', label: 'Speed & accuracy sprint', short: 'SS', minAccuracy: 90,
     intro: 'A timed sprint mixes letters, common words and punctuation -- the same way real typing does. Go for your best accuracy first; speed comes with practice.',
     passage: 'the quick brown fox jumps over the lazy dog, and the dog barely stirs.' }
 ];
@@ -85,8 +85,8 @@ export default {
   startSet: { all: 1 },
   levels: [{ id: 'all', title: 'Typing practice', pool: 'all', single: true, make: (ctx) => typingPrompt(ctx.pick('all')) }],
   autoLevel() { return this.levels[0]; },
-  itemById: (id) => BY_ID.get(id) || null,
   gridLabel: (item) => ({ big: item.short, small: item.title }),
+  itemById: (id) => BY_ID.get(id) || null,
   intro(itemId) {
     const item = BY_ID.get(itemId);
     return { title: item.title, text: item.intro, scene: null, answer: `Passage: \u201c${item.passage}\u201d` };
