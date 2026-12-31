@@ -194,3 +194,10 @@ or tone). Six items are written new for skills the high-school sample doesn't al
 - **L.1.3** — editing to correct pronoun-antecedent agreement errors.
 - **R.4.1** — determining the meaning of words/phrases as used in a text.
 - **W.3** — writing clearly with sufficient command of standard English conventions.
+
+## Electives pack (packs/electives/)
+
+The electives pack's sources (Warren County Public Schools' own published 2026-27 Program of
+Studies, fetched live from wcpsva.org/programofstudies, and general public-speaking fundamentals)
+are documented in `packs/electives/README.md` and in each course's own `sources` field, not
+repeated here: this file covers only the math and reading packs' VDOE/GED sourcing above.

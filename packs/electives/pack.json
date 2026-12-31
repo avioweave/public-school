@@ -1,0 +1,58 @@
+{
+  "$comment": "The electives pack: AvioWeave Public School (working codename, not yet confirmed by Lewis). Business/Tech and Communication skill-practice electives. Points at packs/electives/courses and packs/electives/catalog.json. Paths are relative to this file.",
+  "id": "electives",
+  "title": "AvioWeave Public School (working codename): Electives",
+  "brand": {
+    "name": "AvioWeave",
+    "accent": "Weave",
+    "product": "Public School"
+  },
+  "tagline": "Skill-practice electives: real touch-typing drills with live WPM and accuracy, plus public-speaking fundamentals -- study aid only, never a substitute for a real elective.",
+  "description": "A study aid (not a substitute for school, a diploma, the GED exam, or any required assessment) covering Business/Tech and Communication elective skills: touch-typing practice with real keystroke capture and live WPM/accuracy scoring, and public-speaking fundamentals (structure, audience awareness, delivery) grounded in Warren County Public Schools' own published Program of Studies plus general, uncontroversial public-speaking practice.",
+  "palette": {
+    "--bg": "#1a1308",
+    "--panel": "#241a0c",
+    "--panel-2": "#2e2210",
+    "--line": "#4a3a1c",
+    "--accent": "#e8a33d",
+    "--accent-ink": "#1a1100",
+    "--l-bg": "#fbf6ec",
+    "--l-card": "#ffffff",
+    "--l-line": "#e6d4b0",
+    "--l-accent": "#b5751a"
+  },
+  "catalog": "catalog.json",
+  "courses": "courses/index.js",
+  "storage": {
+    "id": "avioweave-public-school-electives",
+    "format": "avioweave-public-school-electives-progress"
+  },
+  "about": [
+    "A study aid for two elective skills that come up across Business/Tech and Communication course sequences: touch typing (a real, continuous-keystroke drill with live words-per-minute and accuracy scoring, not a flashcard) and public-speaking fundamentals (flashcard/quiz style, like every other course here).",
+    "Study aid only -- not a substitute for school, a diploma, the GED exam itself, or any required assessment. Typing itself is not a standalone course in Warren County Public Schools' own published Program of Studies, but it is a named prerequisite skill for WCPS's own Business/Tech courses (Computer Information Systems lists 'Keyboarding course(s) or teacher-approved documentation of touch keyboarding skills' as its prerequisite; the middle-school Business courses say touch-keyboarding instruction is provided early in the course). WCPS also has no standalone 'Public Speaking' course; its own Theatre/Drama course descriptions (grades 6-12) explicitly name 'public speaking' as a skill taught there, which is the real, cited WCPS source for that course, combined with general public-speaking fundamentals.",
+    "\"AvioWeave Public School\" is a working codename, not yet confirmed by Lewis Moten."
+  ],
+  "credits": [
+    {
+      "what": "Drill engine",
+      "who": "Shared with AvioWeave Ground School, Boating School, Driving School and this repo's own Math pack (copied in for now; see README)",
+      "license": "MIT"
+    },
+    {
+      "what": "Typing tool (src/tools/typing/)",
+      "who": "Written for this pack: a continuous-keystroke input with live WPM/accuracy scoring, not a single-key or choice answer"
+    },
+    {
+      "what": "Item content",
+      "who": "Written for this pack from Warren County Public Schools' own published 2026-27 Program of Studies (Business & Information Technology and Theatre/Drama course descriptions) and general public-speaking fundamentals"
+    }
+  ],
+  "docs": "https://github.com/avioweave/public-school/blob/main/docs/BUILD-YOUR-OWN.md",
+  "meta": {
+    "url": "https://avioweave.github.io/public-school/?pack=electives",
+    "image": "https://avioweave.github.io/public-school/docs/social-preview.jpg",
+    "imageWidth": 1280,
+    "imageHeight": 640,
+    "imageAlt": "AvioWeave Public School (working codename): electives"
+  }
+}

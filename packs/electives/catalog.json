@@ -1,0 +1,89 @@
+{
+  "$comment": "The course catalog for the electives pack. A course whose id is in courses/index.js shows as released by itself; never type \"released\". AvioWeave Public School is a working codename, not yet confirmed by Lewis.",
+  "statuses": {
+    "released": "Released",
+    "building": "Building",
+    "planned": "Coming soon",
+    "considering": "Considering",
+    "bonus": "Bonus"
+  },
+  "sections": [
+    {
+      "id": "curriculum",
+      "title": "Courses",
+      "line": "The courses in teaching order.",
+      "plannedLine": "Next on the list."
+    }
+  ],
+  "groups": [
+    {
+      "slug": "business-tech",
+      "title": "Business & Technology skills",
+      "order": 1,
+      "art": null,
+      "line": "Hands-on skill practice behind WCPS's own Business/Tech course sequence (touch keyboarding is a named prerequisite for Computer Information Systems)."
+    },
+    {
+      "slug": "communication",
+      "title": "Communication",
+      "order": 2,
+      "art": null,
+      "line": "Public-speaking fundamentals -- structure, audience awareness and delivery -- grounded in WCPS's own Theatre/Drama course descriptions plus general practice."
+    }
+  ],
+  "paths": [
+    {
+      "id": "electives-study",
+      "title": "Electives skill practice",
+      "line": "A real typing-practice drill and public-speaking fundamentals, by way of WCPS's own published elective course descriptions (study aid only; this does not issue any credential).",
+      "courses": [
+        "typing-basics",
+        "public-speaking-basics"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "typing-basics",
+      "title": "Typing / Keyboarding Basics",
+      "section": "curriculum",
+      "status": "building",
+      "group": "business-tech",
+      "summary": "A real touch-typing drill -- home-row, common-word and timed speed/accuracy practice -- with live words-per-minute and accuracy scoring from your actual keystrokes, not flashcards.",
+      "notes": "A different interaction style from every other course here: continuous keystroke capture and performance scoring (the new `typing` tool), not a single key press or multiple choice. See the README for why.",
+      "cover": [
+        "Home row (ASDF JKL;): the resting position every touch typist returns to",
+        "Top row (QWERTY) and bottom row (ZXCVBNM) drills",
+        "Common short words, typed as whole words rather than letter by letter",
+        "A timed speed-and-accuracy sprint with live WPM and accuracy"
+      ],
+      "related": ["public-speaking-basics"],
+      "sources": [
+        "Warren County Public Schools, 2026-27 Program of Studies (Business & Information Technology: touch keyboarding named as the prerequisite skill for Computer Information Systems and taught early in the middle-school business courses)"
+      ],
+      "art": false
+    },
+    {
+      "id": "public-speaking-basics",
+      "title": "Public Speaking Basics",
+      "section": "curriculum",
+      "status": "building",
+      "group": "communication",
+      "summary": "Structure, audience awareness and delivery -- the fundamentals behind every public-speaking course, including WCPS's own Theatre/Drama course descriptions.",
+      "notes": "",
+      "cover": [
+        "The three-part speech structure: introduction, body, conclusion",
+        "The three classic speech purposes: inform, persuade, entertain",
+        "Reading and adapting to your audience",
+        "Organizational patterns, delivery modes, vocal and nonverbal delivery",
+        "Managing speech anxiety and using visual aids well"
+      ],
+      "related": ["typing-basics"],
+      "sources": [
+        "Warren County Public Schools, 2026-27 Program of Studies (Theatre/Drama course descriptions, grades 6-12, which explicitly name 'public speaking' as a skill taught -- WCPS has no standalone Public Speaking elective)",
+        "General public-speaking fundamentals (classical speech structure and purposes; cross-checked against VCCS CST 100 Principles of Public Speaking's published course description)"
+      ],
+      "art": false
+    }
+  ]
+}

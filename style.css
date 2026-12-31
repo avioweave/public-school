@@ -511,3 +511,13 @@ a.course-card:focus-visible { outline: 3px solid var(--l-accent); outline-offset
 @media (max-width: 1240px) { .idea-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .idea-list { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .idea-thumb { width: 120px; height: 60px; } }
+
+/* ---- the typing tool (src/tools/typing/): a passage display + a plain text input, not a dial ---- */
+.tool-typing { touch-action: auto; border-radius: 0; cursor: text; display: flex; flex-direction: column; gap: 10px; }
+.typing-passage { font: 16px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .02em; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; max-height: 150px; overflow: auto; }
+.typing-passage span.ok { color: var(--accent); }
+.typing-passage span.bad { color: #ff6b6b; text-decoration: underline; }
+.typing-passage span.cur { background: var(--accent); color: var(--accent-ink); border-radius: 2px; }
+.typing-miss .typing-passage { outline: 2px solid #ff6b6b; outline-offset: 2px; }
+.typing-input { font: 16px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.typing-stats { font-size: 13px; color: var(--muted); }
