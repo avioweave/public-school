@@ -1,0 +1,42 @@
+{
+  "$comment": "A training pack. Copy this folder to packs/<your id>/, change the id everywhere, then list it in packs/index.json. Paths are relative to this file. See docs/BUILD-YOUR-OWN.md.",
+  "id": "starter",
+  "title": "Starter Pack",
+  "brand": {
+    "name": "Starter",
+    "product": "Pack"
+  },
+  "tagline": "A tiny example pack: one course about mixing paint colors. Copy it to build your own training topic.",
+  "description": "An example training pack for the open-source drill engine: one small course about primary and secondary colors.",
+  "palette": {
+    "--bg": "#16131c",
+    "--panel": "#211c2b",
+    "--panel-2": "#2a2437",
+    "--line": "#3d3552",
+    "--accent": "#f6c90e",
+    "--accent-ink": "#1b1600",
+    "--l-bg": "#16131c",
+    "--l-card": "#221d2e",
+    "--l-line": "#41385a",
+    "--l-accent": "#f6c90e"
+  },
+  "catalog": "catalog.json",
+  "courses": "courses/index.js",
+  "art": "art/",
+  "storage": {
+    "id": "starter-pack",
+    "format": "starter-pack-progress"
+  },
+  "about": [
+    "This is the starter pack: a complete, working example of a training pack with one course.",
+    "Copy the folder, rename it, and replace the course with your own topic. The guide is docs/BUILD-YOUR-OWN.md."
+  ],
+  "credits": [
+    {
+      "what": "Course art",
+      "who": "Drawn with a short script for this example",
+      "license": "MIT"
+    }
+  ],
+  "docs": "https://github.com/lewismoten/avioweave-ground-school/blob/main/docs/BUILD-YOUR-OWN.md"
+}

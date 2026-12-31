@@ -1,0 +1,29 @@
+{
+  "$comment": "The course catalog for this pack: what the landing page, the catalog pages and the Progress view show. A course whose id is in courses/index.js shows as released by itself; never type \"released\".",
+  "statuses": { "released": "Released", "building": "Building", "planned": "Coming soon", "considering": "Considering", "bonus": "Bonus" },
+  "sections": [
+    { "id": "curriculum", "title": "Courses", "line": "The courses in teaching order.", "plannedLine": "Next on the list." }
+  ],
+  "groups": [
+    { "slug": "basics", "title": "Color basics", "order": 1, "art": null, "line": "The first things a painter learns about color." }
+  ],
+  "paths": [
+    { "id": "color-basics", "title": "Color basics", "line": "From the six wheel colors to lighter and darker mixes.", "courses": ["colors", "tints"] }
+  ],
+  "courses": [
+    {
+      "id": "colors", "title": "Primary & secondary colors", "section": "curriculum", "status": "planned", "group": "basics",
+      "summary": "Name the six wheel colors and which two paints make each mix.",
+      "notes": "",
+      "cover": ["The three primary paint colors", "The three secondary colors", "Which two primaries make each secondary"],
+      "related": ["tints"], "sources": ["RYB color model"], "art": true
+    },
+    {
+      "id": "tints", "title": "Tints and shades", "section": "curriculum", "status": "planned", "group": "basics",
+      "summary": "Lighter and darker versions of a color: add white or black.",
+      "notes": "",
+      "cover": ["A tint adds white", "A shade adds black", "A tone adds gray"],
+      "related": ["colors"], "requires": ["colors"], "sources": ["RYB color model"], "art": false
+    }
+  ]
+}

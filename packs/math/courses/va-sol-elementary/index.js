@@ -1,0 +1,147 @@
+// Course: Elementary math (K-5), Virginia 2023 Mathematics Standards of Learning.
+// A sample across the K-5 band (Kindergarten, Grade 3, Grade 5), not the full
+// grade-by-grade curriculum. Study aid only: this does not replace classroom
+// instruction, issue any credential, or satisfy Virginia's required
+// homeschool annual assessment (Code of Virginia S 22.1-254.1).
+//
+// Every item cites the real 2023 Virginia Mathematics SOL code it studies for.
+// Fetched live from the VDOE's own published document (not from memory):
+// "Mathematics Standards of Learning for Virginia Public Schools" (August
+// 2023), https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics
+// See docs/SOURCES.md for the exact URL used and the date fetched.
+//
+// It imports nothing, so it can be copied as-is into another pack.
+
+// ---- items: one thing to learn each, in teaching order --------------------
+export const ITEMS = [
+  { id: 'elem-k-counting', grade: 'K', sol: 'K.NS.1', label: 'Counting by tens and ones (K.NS.1)',
+    text: 'Kindergarten math (SOL K.NS.1) has students group objects into tens and leftover ones, then count by tens to find the total -- for example, 3 full groups of ten plus 6 leftover objects is 36 objects.',
+    question: 'A student counts 2 full groups of ten blocks, plus 7 single blocks left over. How many blocks are there in all?',
+    options: ['27', '72', '20', '9'], correct: 0,
+    detail: 'Grouping into tens: 2 tens is 20, plus 7 ones is 27 (SOL K.NS.1).' },
+
+  { id: 'elem-k-shapes', grade: 'K', sol: 'K.MG.2', label: 'Naming plane figures (K.MG.2)',
+    text: 'Kindergarten math (SOL K.MG.2) has students identify and describe circles, triangles, squares and rectangles by their number of sides and vertices.',
+    question: 'Which plane figure has exactly 3 straight sides and 3 vertices?',
+    options: ['Triangle', 'Square', 'Circle', 'Rectangle'], correct: 0,
+    detail: 'A triangle is the only one of these four figures with exactly 3 sides and 3 vertices (SOL K.MG.2).' },
+
+  { id: 'elem-3-fractions', grade: '3', sol: '3.NS.3', label: 'Equivalent fractions (3.NS.3)',
+    text: 'Grade 3 math (SOL 3.NS.3) has students represent and compare fractions using region, length and set models, including recognizing when two fractions name the same amount.',
+    question: 'Which fraction is equivalent to 2/4?',
+    options: ['1/2', '1/3', '3/4', '2/3'], correct: 0,
+    detail: '2/4 simplifies to 1/2 -- both name the same amount (SOL 3.NS.3).' },
+
+  { id: 'elem-3-mult-facts', grade: '3', sol: '3.CE.2', label: 'Multiplication facts through 10x10 (3.CE.2)',
+    text: 'Grade 3 math (SOL 3.CE.2) has students recall multiplication and division facts through 10x10 with automaticity.',
+    question: 'What is 7 x 8?',
+    options: ['56', '54', '64', '48'], correct: 0,
+    detail: '7 x 8 = 56 (SOL 3.CE.2).' },
+
+  { id: 'elem-3-polygons', grade: '3', sol: '3.MG.4', label: 'Naming polygons by side count (3.MG.4)',
+    text: 'Grade 3 math (SOL 3.MG.4) has students identify and name polygons -- triangles, quadrilaterals, pentagons, hexagons and octagons -- by their number of sides.',
+    question: 'A closed figure made of exactly 5 straight sides that do not cross is called a:',
+    options: ['pentagon', 'hexagon', 'quadrilateral', 'octagon'], correct: 0,
+    detail: 'A 5-sided polygon is a pentagon (SOL 3.MG.4).' },
+
+  { id: 'elem-3-measure-units', grade: '3', sol: '3.MG.1', label: 'Choosing a standard unit (3.MG.1)',
+    text: 'Grade 3 math (SOL 3.MG.1) has students estimate and measure objects using standard U.S. Customary and metric units, choosing the right unit for the attribute being measured.',
+    question: 'Which unit would you use to measure the weight of a backpack?',
+    options: ['pound', 'inch', 'gallon', 'minute'], correct: 0,
+    detail: 'Weight/mass is measured in pounds (U.S. Customary) or kilograms (metric) (SOL 3.MG.1).' },
+
+  { id: 'elem-5-prime', grade: '5', sol: '5.NS.2', label: 'Prime and composite numbers (5.NS.2)',
+    text: 'Grade 5 math (SOL 5.NS.2) has students classify whole numbers up to 100 as prime or composite and determine prime factorization.',
+    question: 'Which of these numbers is prime?',
+    options: ['17', '21', '24', '9'], correct: 0,
+    detail: '17 has only two factors, 1 and 17, so it is prime; 21, 24 and 9 each have more factors (SOL 5.NS.2).' },
+
+  { id: 'elem-5-fraction-add', grade: '5', sol: '5.CE.2', label: 'Adding fractions with unlike denominators (5.CE.2)',
+    text: 'Grade 5 math (SOL 5.CE.2) has students add and subtract fractions with like and unlike denominators, simplifying the result.',
+    question: 'What is 5/8 + 1/4, written in simplest form?',
+    options: ['7/8', '6/12', '3/4', '1'], correct: 0,
+    detail: '1/4 = 2/8, so 5/8 + 2/8 = 7/8, already in simplest form (SOL 5.CE.2).' },
+
+  { id: 'elem-5-order-ops', grade: '5', sol: '5.CE.4', label: 'Order of operations (5.CE.4)',
+    text: 'Grade 5 math (SOL 5.CE.4) has students simplify numerical expressions with whole numbers using the order of operations.',
+    question: 'Using the order of operations, what is 3 + 4 x 2?',
+    options: ['11', '14', '10', '9'], correct: 0,
+    detail: 'Multiply before adding: 4 x 2 = 8, then 3 + 8 = 11 (SOL 5.CE.4).' },
+
+  { id: 'elem-5-multi-digit', grade: '5', sol: '5.CE.1', label: 'Multi-digit multiplication (5.CE.1)',
+    text: 'Grade 5 math (SOL 5.CE.1) has students solve single-step and multistep problems using addition, subtraction, multiplication and division of whole numbers.',
+    question: 'What is 24 x 13?',
+    options: ['312', '288', '302', '325'], correct: 0,
+    detail: '24 x 13 = 24 x 10 + 24 x 3 = 240 + 72 = 312 (SOL 5.CE.1).' }
+];
+const BY_ID = new Map(ITEMS.map((i) => [i.id, i]));
+const GRADE_COLOR = { K: '#4fd1a5', 3: '#f2a900', 5: '#2fb8c9' };
+
+function shuffle(list, rng) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ---- prompts ----------------------------------------------------------------
+function factPrompt(item, rng) {
+  const order = shuffle(item.options.map((_, i) => i), rng);
+  const options = order.map((i) => ({ label: item.options[i] }));
+  const right = order.indexOf(item.correct);
+  return {
+    items: [item.id], label: item.label, topic: `Grade ${item.grade} math`,
+    question: item.question, hint: 'Press 1-4.',
+    scene: { grade: item.grade }, answer: { type: 'choose', options },
+    text: item.options[item.correct], solution: right,
+    check: (i) => ({ correct: i === right, expected: right, detail: item.detail })
+  };
+}
+function makePrompt(item, rng) { return factPrompt(item, rng); }
+
+// ---- drawing ----------------------------------------------------------------
+// A plain badge: the grade band's color, no text (the label never leaks the
+// answer -- the badge is just a colored shape, shown only after the answer).
+const SVG = 'http://www.w3.org/2000/svg';
+function el(name, attrs = {}) {
+  const n = document.createElementNS(SVG, name);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+}
+function renderScene(container, scene, { size = 240, thumb = false } = {}) {
+  container.innerHTML = '';
+  if (!scene) return;
+  const s = thumb ? Math.min(size, 110) : size;
+  const svg = el('svg', { viewBox: '0 0 120 120', width: s, height: s, role: 'img', 'aria-label': 'An elementary-math badge' });
+  const color = GRADE_COLOR[scene.grade] || '#9aa7ad';
+  svg.append(el('rect', { x: 20, y: 20, width: 80, height: 80, rx: 14, fill: '#1a1f2b' }));
+  svg.append(el('circle', { cx: 60, cy: 60, r: 28, fill: color }));
+  container.append(svg);
+}
+
+// ---- the course -----------------------------------------------------------
+export default {
+  id: 'va-sol-elementary',
+  kind: 'visual',
+  title: 'Elementary math (K-5 Virginia SOL)',
+  summary: 'Counting and shapes through fractions, prime numbers and order of operations -- a sample across the K-5 Virginia Mathematics Standards of Learning (2023).',
+  items: ITEMS,
+  pools: { all: ITEMS.map((i) => i.id) },
+  startSet: { all: 3 },
+  levels: [{ id: 'all', title: 'Elementary math', pool: 'all', single: true, make: (ctx) => makePrompt(ctx.pick('all'), ctx.rng) }],
+  autoLevel() { return this.levels[0]; },
+  itemById: (id) => BY_ID.get(id) || null,
+  gridLabel: (item) => ({ big: item.grade, small: item.sol }),
+  intro(itemId) {
+    const item = BY_ID.get(itemId);
+    return { title: item.label, text: item.text, scene: { grade: item.grade }, answer: item.options[item.correct] };
+  },
+  renderScene,
+  keysLine: 'Keys: 1-4 pick an answer \u00b7 ?: show the answer \u00b7 Esc: pause',
+  sources: [
+    { title: 'Virginia Department of Education: Mathematics Standards of Learning for Virginia Public Schools (August 2023)', url: 'https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics' },
+    { title: 'Code of Virginia \u00a7 22.1-254.1 \u2014 homeschool annual assessment requirement', url: 'https://law.lis.virginia.gov/vacode/22.1-254.1/' }
+  ]
+};

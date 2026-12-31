@@ -1,0 +1,44 @@
+{
+  "name": "@avioweave/public-school",
+  "version": "0.1.0",
+  "description": "AvioWeave Public School (working codename, not yet confirmed by Lewis Moten). A browser study aid for what Virginia's Standards of Learning, the GED exam and a homeschool achievement test actually expect: Math now, with Reading/Language Arts, Science and History/Social Science planned. Part of the AvioWeave family. Study aid only -- not a substitute for school, a diploma, the GED exam, or any required assessment.",
+  "type": "module",
+  "files": [
+    "src/",
+    "vendor/",
+    "packs/",
+    "templates/",
+    "docs/",
+    "index.html",
+    "style.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:course": "node scripts/test.mjs course",
+    "test:framework": "node scripts/test.mjs framework",
+    "test:all": "node scripts/test.mjs all",
+    "test:live": "node scripts/test.mjs live --base https://avioweave.github.io/public-school/"
+  },
+  "keywords": [
+    "avioweave",
+    "math",
+    "virginia-sol",
+    "standards-of-learning",
+    "ged",
+    "homeschool",
+    "study-aid",
+    "spaced-repetition"
+  ],
+  "author": "Lewis Moten",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avioweave/public-school.git"
+  },
+  "homepage": "https://avioweave.github.io/public-school/",
+  "bugs": {
+    "url": "https://github.com/avioweave/public-school/issues"
+  }
+}

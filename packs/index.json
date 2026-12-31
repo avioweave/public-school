@@ -1,0 +1,8 @@
+{
+  "$comment": "Training packs on this site. ?pack=<id> in the address picks one; without it the default loads. Values are paths to each pack.json from the site root.",
+  "default": "math",
+  "packs": {
+    "math": "packs/math/pack.json",
+    "starter": "templates/starter-pack/pack.json"
+  }
+}

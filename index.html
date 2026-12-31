@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- pack-meta:start (written from the default pack by node scripts/pack-meta.mjs; do not edit by hand) -->
+<title>AvioWeave Public School (working codename): Math</title>
+<meta name="description" content="A study aid (not a substitute for school, a diploma, the GED exam, or any required assessment) covering Virginia's 2023 Mathematics Standards of Learning by grade band (K-5, 6-8, 9-12), a cross-grade test-out ladder that finds where you place, and a GED Mathematical Reasoning track reusing high-school-tier items. Sourced live from the Virginia Department of Education and GED Testing Service's own published documents; every item cites its real standard or assessment-target code.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AvioWeave Public School (working codename): Math">
+<meta property="og:title" content="AvioWeave Public School (working codename): Math">
+<meta property="og:description" content="A study aid (not a substitute for school, a diploma, the GED exam, or any required assessment) covering Virginia's 2023 Mathematics Standards of Learning by grade band (K-5, 6-8, 9-12), a cross-grade test-out ladder that finds where you place, and a GED Mathematical Reasoning track reusing high-school-tier items. Sourced live from the Virginia Department of Education and GED Testing Service's own published documents; every item cites its real standard or assessment-target code.">
+<meta property="og:url" content="https://avioweave.github.io/public-school/">
+<meta property="og:image" content="https://avioweave.github.io/public-school/docs/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="AvioWeave Public School (working codename): a rising staircase of math symbols">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AvioWeave Public School (working codename): Math">
+<meta name="twitter:description" content="A study aid (not a substitute for school, a diploma, the GED exam, or any required assessment) covering Virginia's 2023 Mathematics Standards of Learning by grade band (K-5, 6-8, 9-12), a cross-grade test-out ladder that finds where you place, and a GED Mathematical Reasoning track reusing high-school-tier items. Sourced live from the Virginia Department of Education and GED Testing Service's own published documents; every item cites its real standard or assessment-target code.">
+<meta name="twitter:image" content="https://avioweave.github.io/public-school/docs/social-preview.jpg">
+<!-- pack-meta:end -->
+<link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+</head>
+<body class="landing">
+<main id="landing-view" class="landing-view" aria-labelledby="landing-title">
+  <div class="landing-head">
+    <h1 id="landing-title" class="brand-title"></h1>
+    <p class="landing-intro" id="landing-intro"></p>
+    <p class="landing-catalog"><a href="#/catalog">Course catalog</a> · <a href="#/progress" id="landing-progress-link">Your progress</a></p>
+  </div>
+  <div class="home-groups" id="course-cards"></div>
+  <section class="considering" id="considering" aria-labelledby="considering-title">
+    <h2 id="considering-title">Being considered</h2>
+    <p class="considering-intro">Ideas for more courses, by category. Each has a notes page on what it would cover.</p>
+    <div id="considering-list"></div>
+  </section>
+  <p class="catalog-cta"><a href="#/catalog" id="catalog-link">Browse the course catalog →</a> <span>Every course idea, with notes on what each would cover.</span></p>
+</main>
+<main id="catalog-view" class="landing-view catalog-view" aria-labelledby="catalog-title" hidden></main>
+<main id="notes-view" class="landing-view notes-view" aria-labelledby="notes-title" hidden></main>
+<main id="progress-view" class="landing-view progress-view" aria-labelledby="progress-title" hidden></main>
+
+<header class="top">
+  <h1><a href="#" id="home-link" class="home-link brand-link" title="All courses"></a></h1>
+  <a href="#" id="courses-link" class="courses-link">← Courses</a>
+  <a href="#/progress" id="progress-link" class="courses-link">Progress</a>
+  <select id="course" aria-label="Course"></select>
+  <nav class="modes audio-only" role="radiogroup" aria-label="Answer mode" id="modes">
+    <button type="button" role="radio" data-mode="listen-type" aria-checked="true">Listen &amp; type</button>
+    <button type="button" role="radio" data-mode="listen-choose" aria-checked="false">Listen &amp; choose</button>
+    <button type="button" role="radio" data-mode="read" aria-checked="false">Read only</button>
+    <button type="button" role="radio" data-mode="speak" aria-checked="false" id="speak-mode">Speak</button>
+  </nav>
+</header>
+
+<section class="settings" aria-label="Settings">
+  <label class="field">Level
+    <select id="level"></select>
+  </label>
+  <label class="field audio-only">Voice
+    <select id="voice"></select>
+  </label>
+  <label class="field audio-only">Speed
+    <select id="speed">
+      <option value="auto">Auto</option>
+      <option value="normal">Normal</option>
+      <option value="fast">Fast</option>
+    </select>
+  </label>
+  <label class="field static-field audio-only" title="Static noise on the audio">Static
+    <select id="static-mode">
+      <option value="auto">Auto</option>
+      <option value="manual">Set</option>
+    </select>
+    <input type="range" id="static" min="0" max="100" step="5" value="0" aria-label="Static level" disabled>
+    <output id="static-out">off</output>
+  </label>
+  <label class="field" id="read-dir-field" hidden>Show
+    <select id="read-dir">
+      <option value="word">Word → letter</option>
+      <option value="letter">Letter → word</option>
+    </select>
+  </label>
+  <label class="field" title="Questions per round before a break">Round
+    <select id="round"></select>
+  </label>
+  <label class="field check-field" title="Show the answer after 6 seconds and move on 4 seconds later"><input type="checkbox" id="timed"> Timed</label>
+  <button type="button" id="help-toggle" class="quiet about-btn" aria-expanded="false" title="Cheat sheet (?)">Help ?</button>
+  <button type="button" id="about-toggle" class="quiet" aria-expanded="false">How it works</button>
+</section>
+
+<main id="drill-view">
+  <section class="drill card" aria-label="Drill">
+    <div class="prompt-row">
+      <button type="button" id="play" class="play" aria-label="Play">
+        <span class="play-icon" aria-hidden="true">▶</span><span id="play-label">Start</span>
+      </button>
+      <div class="prompt">
+        <div class="prompt-kind" id="prompt-kind">Letter</div>
+        <div class="prompt-text" id="prompt-text" aria-live="polite">Ready</div>
+        <div class="prompt-hint" id="prompt-hint"></div>
+      </div>
+    </div>
+    <div id="scene-col" class="scene-col">
+      <div id="gauge-area" class="gauge-area" hidden></div>
+      <div id="tool-area" class="tool-area" hidden></div>
+    </div>
+
+    <form id="answer-form" class="answer" autocomplete="off">
+      <div id="type-area">
+        <label for="answer" id="answer-label">What did you hear?</label>
+        <div class="answer-row">
+          <input id="answer" type="text" spellcheck="false" autocapitalize="characters" placeholder="">
+          <button type="submit" id="submit" class="primary">Check</button>
+        </div>
+      </div>
+      <div id="quick-area" class="quick-area" hidden>
+        <label for="quick-key">Tap here and type the letter or number</label>
+        <input id="quick-key" type="text" maxlength="2" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Answer key">
+      </div>
+      <div id="choice-area" class="choices" hidden></div>
+      <div id="tool-answer" class="tool-answer" hidden></div>
+      <button type="button" id="tool-check" class="primary tool-check" hidden>Check (Enter)</button>
+      <div id="speak-area" hidden>
+        <div class="answer-row">
+          <button type="button" id="listen-btn" class="primary">Say it</button>
+          <span id="heard" class="heard" aria-live="polite"></span>
+        </div>
+        <p class="note" id="speak-note"></p>
+        <p class="note">Some browsers send your voice to an online service to turn it into text. Nothing is saved by this page.</p>
+      </div>
+      <p id="speak-unsupported" class="note warn" hidden>The Speak mode is hidden because this browser has no speech recognition. Most recent browsers built on Chromium or WebKit have it.</p>
+    </form>
+
+    <div class="result-row">
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button type="button" id="next" class="next" hidden>Next now →</button>
+    </div>
+    <div class="keys" id="keys-line">Type the letter you hear · Space: replay · ?: show the answer · Esc: pause · Enter: check long answers</div>
+  </section>
+
+  <section id="round-card" class="card round-card" aria-labelledby="round-title" hidden>
+    <h2 id="round-title">Time for a break</h2>
+    <p class="round-line" id="round-line"></p>
+    <ul class="round-stats" id="round-stats"></ul>
+    <div class="round-progress" id="round-progress"></div>
+    <ul class="round-notes" id="round-notes"></ul>
+    <div class="round-actions">
+      <button type="button" id="round-continue" class="primary">Keep going <kbd>Enter</kbd></button>
+      <button type="button" id="round-extra" class="primary" hidden>Extra practice anyway</button>
+      <button type="button" id="round-done" class="quiet">Done for now <kbd>Esc</kbd></button>
+    </div>
+    <p class="round-foot note" id="round-foot">This card waits as long as you like. Nothing here is scored.</p>
+  </section>
+
+  <aside class="side card" aria-label="Progress">
+    <div class="stats">
+      <div><span class="stat" id="streak">0</span><span class="stat-label">streak</span></div>
+      <div><span class="stat" id="best">0</span><span class="stat-label">best</span></div>
+      <div><span class="stat" id="mastery-pct">0%</span><span class="stat-label">mastered</span></div>
+      <div><span class="stat" id="difficulty">1</span><span class="stat-label">difficulty</span></div>
+    </div>
+    <h2>Mastery <span class="legend"><i class="b0"></i>new <span class="gap"></span>box 1 <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i> 5, mastered</span></h2>
+    <div class="grid" id="grid" role="list"></div>
+    <p class="grid-hint">Select a square to hear it.</p>
+    <div class="data-row">
+      <button type="button" id="export" class="quiet">Export progress</button>
+      <label class="quiet file-btn">Import<input type="file" id="import" accept="application/json,.json"></label>
+      <button type="button" id="reset" class="quiet">Reset</button>
+    </div>
+    <p class="store-note" id="store-note"></p>
+  </aside>
+</main>
+
+<main id="help-view" hidden>
+  <section class="card help" aria-label="Cheat sheet">
+    <div class="help-head">
+      <h2>Cheat sheet</h2>
+      <span class="note">Select one to hear it. Press ? or Esc to go back.</span>
+      <button type="button" id="help-close" class="quiet">Back to the drill</button>
+    </div>
+    <div class="help-grid" id="help-grid"></div>
+  </section>
+</main>
+
+<main id="about-view" hidden>
+  <article class="card about">
+    <h2>How it works</h2>
+    <div class="about-cols">
+      <div>
+        <h3>The drill</h3>
+        <p>Press Start once. Each question waits for your answer: press its key, pick an option or type it. There is no clock, and nothing counts until you press a key; ? shows the answer. Each new item is taught on an intro card before it is ever asked. Esc pauses; Help opens the cheat sheet.</p>
+        <div id="pack-about"></div>
+      </div>
+      <div>
+        <h3>Spaced repetition</h3>
+        <p>You start with a few items; new ones join as those are learned. Every item has a box, 1 to 5: a quick right answer moves it up, a slow one keeps it, a miss sends it to box 1. Higher boxes come back less often, so time goes to what you still miss.</p>
+        <h3>Rounds and breaks</h3>
+        <p>Practice runs in rounds (20 questions unless you change Round). A break card shows what you did; Enter keeps going, Esc is done for now. When everything is learned and nothing is due, the course says so and tells you when to come back.</p>
+        <h3>Your progress</h3>
+        <p>Each course goes Not started, Learning, Learned (every item met), Practiced (all in box 3 or higher), Mastered (all in box 5). See them all under Progress. Progress stays in this browser; use Export to keep a copy or move it.</p>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <ul id="sources"></ul>
+        <h3>Credits</h3>
+        <ul id="credits"></ul>
+        <p class="note" id="future-note">Coming later (not built yet): <span id="future"></span>.</p>
+        <p class="note"><a id="build-own-link" href="docs/BUILD-YOUR-OWN.md">Build your own training pack</a> with this engine (MIT).</p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="foot">
+  <span><span id="site-name"></span> <span id="version"></span> · MIT</span>
+  <span>Study aid only &mdash; not a substitute for school, a diploma, the GED exam, or any required assessment.</span>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

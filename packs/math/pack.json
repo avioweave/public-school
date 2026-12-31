@@ -1,0 +1,55 @@
+{
+  "$comment": "The math pack: AvioWeave Public School (working codename, not yet confirmed by Lewis). Points at packs/math/courses and packs/math/catalog.json. Paths are relative to this file.",
+  "id": "math",
+  "title": "AvioWeave Public School (working codename): Math",
+  "brand": {
+    "name": "AvioWeave",
+    "accent": "Weave",
+    "product": "Public School"
+  },
+  "tagline": "A free study aid for what Virginia, the GED and a homeschool achievement test actually expect in math -- pick a band and drill it until it sticks.",
+  "description": "A study aid (not a substitute for school, a diploma, the GED exam, or any required assessment) covering Virginia's 2023 Mathematics Standards of Learning by grade band (K-5, 6-8, 9-12), a cross-grade test-out ladder that finds where you place, and a GED Mathematical Reasoning track reusing high-school-tier items. Sourced live from the Virginia Department of Education and GED Testing Service's own published documents; every item cites its real standard or assessment-target code.",
+  "palette": {
+    "--bg": "#0c1420",
+    "--panel": "#13223a",
+    "--panel-2": "#192c49",
+    "--line": "#2a4269",
+    "--accent": "#4fd1a5",
+    "--accent-ink": "#02140d",
+    "--l-bg": "#f3f7fb",
+    "--l-card": "#ffffff",
+    "--l-line": "#c7d7ea",
+    "--l-accent": "#1a8f6b"
+  },
+  "catalog": "catalog.json",
+  "courses": "courses/index.js",
+  "art": "art/",
+  "storage": {
+    "id": "avioweave-public-school-math",
+    "format": "avioweave-public-school-math-progress"
+  },
+  "about": [
+    "A study aid for what Virginia's public-school math standards, the GED math test and a homeschool achievement test actually expect -- built on the same drill engine as AvioWeave Ground School, Boating School and Driving School: pick a topic and it teaches each new idea before testing it, then keeps bringing back whatever you still miss.",
+    "Study aid only -- not a substitute for school, a diploma, the GED exam itself, or Virginia's required homeschool annual assessment (Code of Virginia \\u00a7 22.1-254.1). Virginia never adopted Common Core; it has its own Standards of Learning. Every item here cites the real Virginia Mathematics SOL code (2023) or the real GED Mathematical Reasoning assessment-target code it is studying for, fetched live from the Virginia Department of Education and GED Testing Service's own published documents, not from memory.",
+    "\\\"AvioWeave Public School\\\" is a working codename, not yet confirmed by Lewis Moten."
+  ],
+  "credits": [
+    {
+      "what": "Drill engine",
+      "who": "Shared with AvioWeave Ground School, Boating School and Driving School (copied in for now; see README)",
+      "license": "MIT"
+    },
+    {
+      "what": "Item content",
+      "who": "Written for this pack from the VDOE 2023 Mathematics Standards of Learning and the GED Testing Service Assessment Guide for Educators: Mathematical Reasoning"
+    }
+  ],
+  "docs": "https://github.com/avioweave/public-school/blob/main/docs/BUILD-YOUR-OWN.md",
+  "meta": {
+    "url": "https://avioweave.github.io/public-school/",
+    "image": "https://avioweave.github.io/public-school/docs/social-preview.jpg",
+    "imageWidth": 1280,
+    "imageHeight": 640,
+    "imageAlt": "AvioWeave Public School (working codename): a rising staircase of math symbols"
+  }
+}
