@@ -1,0 +1,139 @@
+{
+  "$comment": "The course catalog for the science pack. A course whose id is in courses/index.js shows as released by itself; never type \"released\". AvioWeave Public School is a working codename, not yet confirmed by Lewis.",
+  "statuses": {
+    "released": "Released",
+    "building": "Building",
+    "planned": "Coming soon",
+    "considering": "Considering",
+    "bonus": "Bonus"
+  },
+  "sections": [
+    {
+      "id": "curriculum",
+      "title": "Courses",
+      "line": "The courses in teaching order.",
+      "plannedLine": "Next on the list."
+    }
+  ],
+  "groups": [
+    {
+      "slug": "by-band",
+      "title": "Virginia Science SOL, by grade band",
+      "order": 1,
+      "art": null,
+      "line": "What Virginia's 2018 Science Standards of Learning expect, grouped elementary / middle / high -- study aid only, sourced live from VDOE."
+    },
+    {
+      "slug": "ladder",
+      "title": "The test-out ladder",
+      "order": 2,
+      "art": null,
+      "line": "One climb from Kindergarten to 12th grade. Start anywhere; it finds where you place."
+    }
+  ],
+  "paths": [
+    {
+      "id": "science-study",
+      "title": "Virginia science study aid, K-12",
+      "line": "The topics a K-12 student or an adult learner runs into across Virginia's Science Standards of Learning (study aid only; this does not issue any credential or satisfy any required assessment). No GED Science track yet.",
+      "courses": [
+        "va-sol-elementary",
+        "va-sol-middle",
+        "va-sol-high",
+        "test-out-ladder"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "va-sol-elementary",
+      "title": "Elementary science (K-5 Virginia SOL)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "by-band",
+      "summary": "Pushes and pulls, the five senses, simple machines, the water cycle, electricity and visible light -- a sample across Virginia's K-5 Science Standards of Learning (2018).",
+      "notes": "",
+      "cover": [
+        "Pushes and pulls affect motion (Kindergarten)",
+        "The five senses and body structures (Kindergarten)",
+        "Simple machines: levers, inclined planes, pulleys (Grade 3)",
+        "The water cycle, driven by the sun's energy (Grade 3)",
+        "Electrical conductors and insulators (Grade 5)",
+        "Visible light as a transverse wave (Grade 5)"
+      ],
+      "related": ["test-out-ladder"],
+      "sources": [
+        "Virginia Department of Education, Science Standards of Learning for Virginia Public Schools (2018)"
+      ],
+      "art": false
+    },
+    {
+      "id": "va-sol-middle",
+      "title": "Middle school science (6-8 Virginia SOL)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "by-band",
+      "summary": "The solar system and properties of air (Grade 6), ecosystem matter cycles and genetics (Life Science), and Newton's laws and static electricity (Physical Science) -- a sample across Virginia's 6-8 Science Standards of Learning (2018).",
+      "notes": "Grades 7-8 are not split by grade the way K-6 are: Virginia's middle-school sequence runs a year of Life Science and a year of Physical Science (division-ordered), not \"grade 7 science\"/\"grade 8 science\" by name.",
+      "cover": [
+        "The solar system: planet sizes and orbit distances (Grade 6)",
+        "Properties of air (Grade 6)",
+        "Carbon, water and nitrogen cycles in ecosystems (Life Science)",
+        "Punnett squares and inherited traits (Life Science)",
+        "Newton's laws of motion (Physical Science)",
+        "Static electricity and charge (Physical Science)"
+      ],
+      "related": ["va-sol-elementary", "va-sol-high", "test-out-ladder"],
+      "sources": [
+        "Virginia Department of Education, Science Standards of Learning for Virginia Public Schools (2018)"
+      ],
+      "art": false
+    },
+    {
+      "id": "va-sol-high",
+      "title": "High school science (9-12 Virginia SOL: Earth Science, Biology, Chemistry, Physics)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "by-band",
+      "summary": "Earth-science measurement tools, photosynthesis/DNA/natural selection in Biology, chemical formulas and molar relationships in Chemistry, and Newton's laws/conservation of momentum/waves in Physics -- a sample across Virginia's high school Science Standards of Learning (2018).",
+      "notes": "",
+      "cover": [
+        "Measurement tools in Earth science investigations (ES.1)",
+        "Photosynthesis and cellular respiration capture and transform energy (BIO.2)",
+        "DNA is the foundation for protein synthesis (BIO.5)",
+        "Natural selection changes populations over time (BIO.7)",
+        "Chemical formulas model atoms in a substance (CH.3)",
+        "Avogadro's principle and molar relationships (CH.4)",
+        "Newton's laws of motion (PH.3)",
+        "Conservation of momentum (PH.4)",
+        "Waves transmit energy in predictable patterns (PH.5)"
+      ],
+      "related": ["va-sol-middle", "test-out-ladder"],
+      "sources": [
+        "Virginia Department of Education, Science Standards of Learning for Virginia Public Schools (2018)"
+      ],
+      "art": false
+    },
+    {
+      "id": "test-out-ladder",
+      "title": "Science test-out ladder (K-12)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "ladder",
+      "summary": "One rising climb strung from items across the K-5, 6-8 and 9-12 banks, so a learner finds exactly where they place instead of a single pass/fail grade check.",
+      "notes": "Reuses the elementary/middle/high item banks; adds no new facts of its own.",
+      "cover": [
+        "Starts at Kindergarten-level forces and senses",
+        "Climbs through simple machines, the water cycle, electricity and light",
+        "Reaches Life Science, Physical Science and solar-system standards",
+        "Tops out at Biology, Chemistry and Physics",
+        "Shows your reached stage, not a grade"
+      ],
+      "related": ["va-sol-elementary", "va-sol-middle", "va-sol-high"],
+      "sources": [
+        "Virginia Department of Education, Science Standards of Learning for Virginia Public Schools (2018)"
+      ],
+      "art": false
+    }
+  ]
+}

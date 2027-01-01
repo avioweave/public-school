@@ -96,3 +96,97 @@ without the sourcing work Science/Social Studies needs.
 - This `AUDIT.md`.
 - No source/content files changed -- the `item.label` fix that prompted this audit already landed
   and was reconfirmed live; no new instance of that bug exists anywhere in the current catalog.
+
+## 2027-01-01 follow-up: Science and History/Social Science packs built
+
+Built the two subject packs this repo's own README roadmap named as queued next: `packs/science/`
+and `packs/history/` (`?pack=science`, `?pack=history`), each with the same four-course shape as
+Math/Reading (`va-sol-elementary`, `va-sol-middle`, `va-sol-high`, `test-out-ladder`) and wired
+into `packs/index.json` the same way. `npm run test:all` now passes 391 checks (151 unit + 20
+`course.browser` suites, 11-13 checks each, + 16 framework checks), 0 failures. Both packs were
+also loaded live against a local static server (console-error-checked) before pushing: landing
+pages, catalog groupings and a drill screen on each pack render correctly with no stray
+"undefined" text and no console errors.
+
+### Sourcing
+
+Every item cites a real Virginia SOL code, fetched live via web search against VDOE's own
+published standards/curriculum-framework documents (2018 Science SOL; 2023 History and Social
+Science SOL, approved April 20, 2023) -- not from memory, and not invented. Exact codes and
+citations are in `docs/SOURCES.md`. Distinct, checked against a code's real content before an
+item was written around it (e.g. `USII.2`'s real subject is Reconstruction/Lincoln's
+assassination, not guessed; `CE.11`'s real subject is opportunity cost, not guessed).
+
+### Grade-band sampling decisions (same convention as Math/Reading, made explicit here)
+
+- **Science elementary band** samples Kindergarten (K.2, K.5), Grade 3 (3.2, 3.7) and Grade 5
+  (5.4, 5.6) -- not every grade K-5. Virginia's actual K-5 science sequence is one course per
+  grade; this mirrors the exact K/3/5 sampling pattern Math and Reading already use.
+- **Science middle band** samples Grade 6 (6.2, 6.7) plus the Life Science course (LS.5, LS.10)
+  and the Physical Science course (PS.8, PS.9). This is a genuine structural difference from
+  Math/Reading's middle band (which samples grades 6 and 7 directly): Virginia's own middle-school
+  science sequence is NOT divided into "grade 7 science"/"grade 8 science" the way math and
+  English are -- it runs Grade 6 Science by grade, then a Life Science course and a Physical
+  Science course as two further, division-ordered school years (not strictly tied to grade 7 vs.
+  grade 8). Documented plainly in both the catalog and README rather than forcing a false
+  grade-7/grade-8 split that VDOE's own standards don't use.
+- **Science high band** samples across all four separate high-school courses (Earth Science,
+  Biology, Chemistry, Physics) rather than a single course sequence like Math's Algebra
+  1/Geometry/Algebra 2 -- because Virginia's science high-school sequence genuinely is four
+  separate year-long courses, not stages of one subject. 9 items total (2-3 per course), matching
+  Math/Reading's high-band item count.
+- **History elementary band** samples Kindergarten (K.5, K.7, civics/geography skills -- Virginia
+  K-3 history standards are organized by skill strand, not a single yearly "history course" the
+  way grades 4+ are), Grade 4 Virginia Studies (VS.1, VS.5) and Grade 5 US History to 1865
+  (USI.5/6, USI.9). This intentionally skips Grades 1-3's own standards (K is enough to represent
+  the K-3 skill-strand era; VS/USI are the first two full history *courses* a Virginia student
+  takes) -- the same kind of deliberate, disclosed sampling choice Math/Reading make for their own
+  elementary bands.
+- **History middle band** samples Grade 6 (USII.1, USII.2), Grade 7 Civics and Economics (CE.1,
+  CE.6, CE.11) and Grade 8 World Geography (WG.6) -- one course per grade, matching Virginia's
+  real grade-to-course assignment for 6-8 history/social science (unlike science's band, which
+  does NOT map one course per grade at 7-8).
+- **History high band** samples across World History I, World History II, Virginia and US
+  History, and Government -- four separate courses, each normally a distinct year/semester,
+  mirroring the same "sample across the real separate high-school courses" approach Math (Algebra
+  1/Geometry/Algebra 2) and Science (Earth Science/Biology/Chemistry/Physics) both use.
+
+### Genuine content gaps and scope decisions (documented, not silently fixed)
+
+- **No GED Science or GED Social Studies track in either new pack.** The task explicitly scoped
+  the full GED 4-subject set as a still-open item (Math's `ged-math-reasoning` and Reading's
+  `ged-rla-reasoning` already exist; GED Science and GED Social Studies -- Reasoning Through
+  Social Studies -- do not). Building those honestly needs the same live-fetched GED Testing
+  Service assessment-target-code sourcing the existing two GED tracks used, which is out of scope
+  for this pass per the task's own instruction to leave the GED 4-subject set open. Each pack's
+  catalog, pack.json and README section say this plainly rather than silently shipping a
+  four-course pack and calling it complete.
+- **No cover art.** Like Reading and Electives (and unlike Math), neither new pack has
+  `art/{640,1280}/*.webp` cover images; every course catalog entry is `"art": false`. Confirmed
+  live that the engine handles this gracefully (no broken image, no layout shift) -- this is a
+  cosmetic follow-up, not a defect, consistent with the prior audit's note about Reading/Electives.
+- **Warren County Public Schools cross-check:** WCPS's own published Program of Studies
+  (Middle and High School PDFs at wcpsva.org/programofstudies, the same source the Electives pack
+  used) is a K-12 *course catalog*, not a standards document -- it does not publish its own
+  Science or History/Social Science standards; it teaches the state VDOE SOL directly. One real,
+  worth-noting difference found: a WCPS course-catalog document locally labels its Civics and
+  Economics course "Civics and Economics (Grade 8) SOL" (course code 2357C, prerequisite "U.S.
+  History to 1865"), while VDOE's own statewide 2023 standards place Civics and Economics at
+  Grade 7 (and World Geography at Grade 8). This repo's `hist-ce-*` items are built from VDOE's
+  statewide CE.1/CE.6/CE.11 standard content either way (the content doesn't change by grade
+  number), so the items are unaffected, but the grade label used in this repo's own course
+  summaries/README ("Grade 7 Civics and Economics") follows VDOE's statewide assignment, not
+  WCPS's locally shifted sequence -- flagged here rather than silently assumed to match.
+- **Sample depth, not full coverage.** Like every existing course in this repo, each new course
+  is a representative sample (6-9 items) of its SOL strand/grade band, not the full
+  standard-by-standard curriculum. This matches the established Math/Reading convention and is
+  stated in every course's own `notes`/`summary` field.
+
+### Net changes in this follow-up pass
+
+- New: `packs/science/` and `packs/history/` (pack.json, catalog.json, 4 courses each with
+  `index.js` + `course.browser.mjs`, `courses/index.js`).
+- New: 8 unit test files (`test/science-*.test.mjs`, `test/history-*.test.mjs`).
+- Edited: `packs/index.json` (wired both new packs in), `README.md` (roadmap + two new course
+  sections + top-line subject list), `docs/SOURCES.md` (citations for both new packs),
+  `package.json` (description + keywords), this `AUDIT.md`.

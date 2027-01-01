@@ -1,4 +1,4 @@
-# AvioWeave Public School: Math, Reading/Language Arts & Electives
+# AvioWeave Public School: Math, Reading/Language Arts, Electives, Science & History/Social Science
 
 > **Working codename \u2014 not yet confirmed by Lewis Moten.** "AvioWeave Public School" follows this
 > repo's own `project-naming` convention (namespace-qualified under `avioweave/`, lighter vetting,
@@ -9,13 +9,14 @@
 ![AvioWeave Public School social preview: a math badge on a dark background](docs/social-preview-640.jpg)
 
 **A study aid for what Virginia's Standards of Learning (SOL), the GED exam and a homeschool
-achievement test actually expect in math and reading/language arts \u2014 never actual educational
-material, a classroom substitute, or a test substitute.** Built on the same drill engine as
+achievement test actually expect across math, reading/language arts, science and history/social
+science \u2014 never actual educational material, a classroom substitute, or a test substitute.** Built
+on the same drill engine as
 [AvioWeave Ground School](https://github.com/avioweave/ground-school) (flight training),
 [AvioWeave Boating School](https://github.com/avioweave/boating-school) (boating safety) and
 [AvioWeave Driving School](https://github.com/avioweave/driving-school) (driver licensing). Each
-course drills one skill until it sticks, every item citing the real Virginia 2023 Mathematics SOL
-code or GED Mathematical Reasoning assessment-target code it studies for.
+course drills one skill until it sticks, every item citing the real Virginia SOL code or GED
+assessment-target code it studies for.
 
 Live: https://avioweave.github.io/public-school/
 
@@ -30,13 +31,16 @@ fetched live (not from memory) and the real standard/assessment-target code behi
 page" course engine out of its aviation-only code; [Boating School](https://github.com/avioweave/boating-school)
 and [Driving School](https://github.com/avioweave/driving-school) proved it generalizes to
 unrelated subjects. This repo is a planned academic-study-aid family, scoped in
-`avioweave/avioweave`'s `PUBLIC-EDUCATION-PLAN.md`: Math, Reading/Language Arts and Electives now;
-Science and History/Social Science queued next, along with the full GED 4-subject set and a VA
-homeschool-annual-assessment practice track. Reading/Language Arts is the second subject built
-because Virginia's homeschool annual-assessment exemption (Code of Virginia \u00a7 22.1-254.1)
+`avioweave/avioweave`'s `PUBLIC-EDUCATION-PLAN.md`: Math, Reading/Language Arts, Electives,
+Science and History/Social Science are now live; the full GED 4-subject set (only
+Mathematical Reasoning and RLA exist so far) and a VA homeschool-annual-assessment practice
+track are still queued next. Reading/Language Arts was the second subject built because
+Virginia's homeschool annual-assessment exemption (Code of Virginia \u00a7 22.1-254.1)
 requires a nationally-normed achievement test or evaluator letter covering core subjects, and
 reading/language arts plus math are exactly those two core subjects. Electives (section 8 of the
 education plan) is sourced from Warren County Public Schools' own published Program of Studies.
+Science and History/Social Science (this pass) round out the other two core K-12 subjects,
+each by Virginia SOL grade band (K-5, 6-8, 9-12), with no GED track of their own yet.
 
 **This repo's `src/` and `vendor/` folders are copies of the shared engine, not a dependency yet.**
 A fix or feature added to one engine copy has to be ported to the others by hand until the planned
@@ -113,6 +117,66 @@ reusing four high-school-tier items where the skill already overlaps and adding 
 skills the high-school sample doesn't already cover (main-idea comprehension, author's purpose,
 subject-verb/pronoun agreement, word meaning in context, standard English conventions).
 
+## Science courses (`packs/science/`, `?pack=science`)
+
+Same engine, same pattern, a fourth subject pack by Virginia's 2018 Science Standards of
+Learning grade band. Sourced live from the Virginia Department of Education's own published
+Science SOL and curriculum framework documents; see
+[docs/SOURCES.md](docs/SOURCES.md) for the exact codes and documents used. No GED Science
+track yet (see Roadmap).
+
+### Elementary science (K-5 Virginia SOL) — `va-sol-elementary`
+
+Pushes and pulls, the five senses, simple machines, the water cycle, electricity and visible
+light — a sample across Kindergarten, Grade 3 and Grade 5.
+
+### Middle school science (6-8 Virginia SOL) — `va-sol-middle`
+
+The solar system and properties of air (Grade 6), ecosystem matter cycles and genetics (Life
+Science), and Newton's laws and static electricity (Physical Science). Virginia's middle-school
+sequence is not split by grade the way K-6 are: grades 7-8 run a Life Science course and a
+Physical Science course, not "grade 7 science"/"grade 8 science" by name.
+
+### High school science (9-12 Virginia SOL: Earth Science, Biology, Chemistry, Physics) — `va-sol-high`
+
+Earth-science measurement tools, photosynthesis/DNA/natural selection in Biology, chemical
+formulas and molar relationships in Chemistry, and Newton's laws/momentum/waves in Physics.
+
+### Science test-out ladder (K-12) — `test-out-ladder`
+
+Same idea as the math and reading ladders: one rising climb strung from the three science
+courses above. Adds no new facts of its own.
+
+## History/Social Science courses (`packs/history/`, `?pack=history`)
+
+A fifth subject pack by Virginia's 2023 History and Social Science Standards of Learning grade
+band, approved by the Virginia Board of Education April 20, 2023. Sourced live from VDOE's own
+published standards document; see [docs/SOURCES.md](docs/SOURCES.md). No GED Social Studies
+track yet (see Roadmap).
+
+### Elementary history/social science (K-5 Virginia SOL) — `va-sol-elementary`
+
+Community roles and maps (Kindergarten), Virginia's geography and the Revolutionary War
+(Virginia Studies, Grade 4), and the Declaration of Independence and the Civil War (US History
+to 1865, Grade 5).
+
+### Middle school history/social science (6-8 Virginia SOL) — `va-sol-middle`
+
+Westward expansion and Reconstruction (US History 1865-present, Grade 6), the Constitution,
+citizenship and economics (Civics and Economics, Grade 7), and world regions (World Geography,
+Grade 8).
+
+### High school history/social science (9-12 Virginia SOL) — `va-sol-high`
+
+World History I/II (the Paleolithic-to-Neolithic transition and the world around 1500 A.D.),
+Virginia and US History (early explorers, westward expansion's effect on Indigenous peoples),
+and Government (the ancient roots of American constitutional government).
+
+### History/social science test-out ladder (K-12) — `test-out-ladder`
+
+Same idea as the other ladders: one rising climb strung from the three history courses above.
+Adds no new facts of its own.
+
 ## Electives pack — `packs/electives/` (`?pack=electives`)
 
 A third, separate pack: Business/Tech and Communication elective skills, sourced from Warren
@@ -131,14 +195,15 @@ typing course is built differently from every flashcard/quiz course in this repo
 
 ## Roadmap (not built yet)
 
-Per `PUBLIC-EDUCATION-PLAN.md`: Science and History/Social Science by VA SOL grade band; the full
-GED 4-subject set (Science, Social Studies -- Mathematical Reasoning and RLA are built); a VA
-homeschool annual-assessment practice track (reading/language arts + math only, styled after a
-nationally-normed achievement test's format); cross-links to Blue Ridge Technical Center / CTE
-pathways already covered by sibling repos (automotive \u2192 `driving-school`, etc); and an "age mode"
-concept for the shared drill engine itself, since a 2nd-grader learning phonics needs different
-pacing/feedback than an adult GED learner \u2014 flagged as a genuine new engine capability, not
-something any existing course already has.
+Per `PUBLIC-EDUCATION-PLAN.md`: Science and History/Social Science by VA SOL grade band are now
+live (this pass). Still open: the full GED 4-subject set (GED Science and GED Social Studies --
+Mathematical Reasoning and RLA are already built); a VA homeschool annual-assessment practice
+track (reading/language arts + math only, styled after a nationally-normed achievement test's
+format); cross-links to Blue Ridge Technical Center / CTE pathways already covered by sibling
+repos (automotive \u2192 `driving-school`, etc); and an "age mode" concept for the shared drill
+engine itself, since a 2nd-grader learning phonics needs different pacing/feedback than an adult
+GED learner \u2014 flagged as a genuine new engine capability, not something any existing course
+already has.
 
 ## Files duplicated from the other AvioWeave schools (to collapse into a shared dependency later)
 
@@ -159,12 +224,13 @@ Copied as-is from `avioweave/driving-school` (itself copied from `avioweave/boat
 - `docs/COURSE-API.md`, `docs/BUILD-YOUR-OWN.md` \u2014 the course-authoring and pack-authoring guides
   (lightly adapted for this repo's pack id).
 
-**Written new for this repo:** `packs/math/`, `packs/reading/` and `packs/electives/` (pack,
-catalog, courses and their tests), `src/tools/typing/` (the typing tool `electives/typing-basics`
-uses, the first tool this repo's courses actually use), `test/pack.test.mjs` (adapted word-leak
-regex for this pack's terms), `test/pack-browser.mjs` and `scripts/test.mjs` (pack-agnostic: walks
-every pack listed in `packs/index.json`), `icon.svg`, `docs/SOURCES.md`, `docs/social-preview*.jpg`,
-this README, the footer disclaimer in `index.html`.
+**Written new for this repo:** `packs/math/`, `packs/reading/`, `packs/electives/`,
+`packs/science/` and `packs/history/` (pack, catalog, courses and their tests),
+`src/tools/typing/` (the typing tool `electives/typing-basics` uses, the first tool this repo's
+courses actually use), `test/pack.test.mjs` (adapted word-leak regex for this pack's terms),
+`test/pack-browser.mjs` and `scripts/test.mjs` (pack-agnostic: walks every pack listed in
+`packs/index.json`), `icon.svg`, `docs/SOURCES.md`, `docs/social-preview*.jpg`, this README, the
+footer disclaimer in `index.html`.
 
 ## Build your own training pack
 

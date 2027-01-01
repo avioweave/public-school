@@ -1,0 +1,54 @@
+{
+  "$comment": "The history pack: AvioWeave Public School (working codename, not yet confirmed by Lewis). Points at packs/history/courses and packs/history/catalog.json. Paths are relative to this file.",
+  "id": "history",
+  "title": "AvioWeave Public School (working codename): History/Social Science",
+  "brand": {
+    "name": "AvioWeave",
+    "accent": "Weave",
+    "product": "Public School"
+  },
+  "tagline": "A free study aid for what Virginia's History and Social Science Standards of Learning actually expect -- pick a band and drill it until it sticks.",
+  "description": "A study aid (not a substitute for school, a diploma, the GED exam, or any required assessment) covering Virginia's 2023 History and Social Science Standards of Learning by grade band (K-5: civics/maps, Virginia Studies, US History to 1865; 6-8: US History 1865-present, Civics and Economics, World Geography; 9-12: World History I/II, Virginia and US History, Government), plus a cross-grade test-out ladder that finds where you place. Sourced live from the Virginia Department of Education's own published 2023 standards documents; every item cites its real standard code. No GED Social Studies track yet (see README roadmap).",
+  "palette": {
+    "--bg": "#241208",
+    "--panel": "#34190c",
+    "--panel-2": "#452311",
+    "--line": "#6b3a1d",
+    "--accent": "#e0683f",
+    "--accent-ink": "#1a0a03",
+    "--l-bg": "#faf3ec",
+    "--l-card": "#ffffff",
+    "--l-line": "#e8d3bf",
+    "--l-accent": "#b0431f"
+  },
+  "catalog": "catalog.json",
+  "courses": "courses/index.js",
+  "storage": {
+    "id": "avioweave-public-school-history",
+    "format": "avioweave-public-school-history-progress"
+  },
+  "about": [
+    "A study aid for what Virginia's public-school history and social science standards actually expect -- built on the same drill engine as AvioWeave Ground School, Boating School, Driving School and this repo's own Math, Reading/Language Arts, Electives and Science packs: pick a topic and it teaches each new idea before testing it, then keeps bringing back whatever you still miss.",
+    "Study aid only -- not a substitute for school, a diploma, the GED exam itself, or Virginia's required homeschool annual assessment (Code of Virginia \\u00a7 22.1-254.1). Every item here cites the real Virginia 2023 History and Social Science SOL code it is studying for (K civics/geography skills, Grade 4 Virginia Studies, Grade 5 US History to 1865, Grade 6 US History 1865-present, Grade 7 Civics and Economics, Grade 8 World Geography, and the high school World History I/II, Virginia and US History, and Government courses), fetched live from the Virginia Department of Education's own published 2023 standards documents, not from memory. There is no GED Social Studies track in this pack yet -- see the README roadmap.",
+    "\\\"AvioWeave Public School\\\" is a working codename, not yet confirmed by Lewis Moten."
+  ],
+  "credits": [
+    {
+      "what": "Drill engine",
+      "who": "Shared with AvioWeave Ground School, Boating School, Driving School and this repo's own Math, Reading/Language Arts, Electives and Science packs (copied in for now; see README)",
+      "license": "MIT"
+    },
+    {
+      "what": "Item content",
+      "who": "Written for this pack from the VDOE 2023 History and Social Science Standards of Learning (approved April 20, 2023)"
+    }
+  ],
+  "docs": "https://github.com/avioweave/public-school/blob/main/docs/BUILD-YOUR-OWN.md",
+  "meta": {
+    "url": "https://avioweave.github.io/public-school/?pack=history",
+    "image": "https://avioweave.github.io/public-school/docs/social-preview.jpg",
+    "imageWidth": 1280,
+    "imageHeight": 640,
+    "imageAlt": "AvioWeave Public School (working codename): history and social science"
+  }
+}

@@ -201,3 +201,113 @@ The electives pack's sources (Warren County Public Schools' own published 2026-2
 Studies, fetched live from wcpsva.org/programofstudies, and general public-speaking fundamentals)
 are documented in `packs/electives/README.md` and in each course's own `sources` field, not
 repeated here: this file covers only the math and reading packs' VDOE/GED sourcing above.
+
+## Elementary science (K-5 Virginia SOL) — `packs/science/courses/va-sol-elementary/`
+
+Sourced live (fetched Jan 2027, not from memory) from the Virginia Department of Education's own
+published documents: **"Science Standards of Learning for Virginia Public Schools" (adopted
+October 2018)** and the matching Science Standards of Learning Curriculum Framework. Index page:
+https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning.
+Items sample Kindergarten, Grade 3 and Grade 5, not every grade in the band:
+
+- **K.2** — pushes and pulls affect the motion of objects.
+- **K.5** — the five basic senses correspond to specific human body structures.
+- **3.2** — the direction and size of force affect motion; simple machines change force.
+- **3.7** — the water cycle, driven by energy from the sun.
+- **5.4** — electricity is transmitted and used in daily life (conductors/insulators, circuits).
+- **5.6** — visible light has characteristics and behaves in predictable ways (transverse waves).
+
+## Middle school science (6-8 Virginia SOL) — `packs/science/courses/va-sol-middle/`
+
+Same source documents as above. Virginia's middle-school sequence runs Grade 6 science by grade,
+then Life Science and Physical Science as division-ordered courses (not named "grade 7"/"grade
+8" science):
+
+- **6.2** — the solar system is organized; planets differ in size and orbit distance.
+- **6.7** — air has properties (mass, takes up space).
+- **LS.5** — biotic and abiotic factors affect an ecosystem; matter moves via the carbon, water
+  and nitrogen cycles.
+- **LS.10** — organisms reproduce and transmit genetic information; Punnett squares predict
+  inherited-trait probability.
+- **PS.8** — work, force and motion are related; motion is described by Newton's laws.
+- **PS.9** — basic principles of electricity and magnetism; an imbalance of charge generates
+  static electricity.
+
+## High school science (Earth Science, Biology, Chemistry, Physics) — `packs/science/courses/va-sol-high/`
+
+Same source documents, drawing on the separate high-school course standards (Earth Science ES.x,
+Biology BIO.x, Chemistry CH.x, Physics PH.x):
+
+- **ES.1** — Earth science investigations, including measurement tools (volume, mass, density).
+- **BIO.2** — chemical/biochemical processes essential for life; photosynthesis and cellular
+  respiration capture, store and transform energy.
+- **BIO.5** — common mechanisms for inheritance; DNA's structure is the foundation for protein
+  synthesis.
+- **BIO.7** — populations change through time; natural selection is a mechanism of evolution.
+- **CH.3** — atoms are conserved in chemical reactions; chemical formulas model atom counts.
+- **CH.4** — molar relationships; Avogadro's principle is their basis.
+- **PH.3** — relationships among force, mass and acceleration; Newton's laws of motion.
+- **PH.4** — conservation laws govern all interactions; momentum is conserved unless an impulse
+  acts on the system.
+- **PH.5** — waves transmit energy in predictable patterns.
+
+## Science test-out ladder (K-12) — `packs/science/courses/test-out-ladder/`
+
+Adds no new facts: every item is the exact same object (same id, same SOL citation) reused from
+the elementary, middle or high-school course above, strung into one rising climb (stage 1 = K,
+stage 2 = 3-5, stage 3 = 6-8, stage 4 = 9-12). See those three courses' entries above for
+sourcing. No GED Science track exists in this pack yet.
+
+## Elementary history/social science (K-5 Virginia SOL) — `packs/history/courses/va-sol-elementary/`
+
+Sourced live (fetched Jan 2027, not from memory) from the Virginia Department of Education's own
+published document: **"History and Social Science Standards of Learning for Virginia Public
+Schools," approved by the Virginia Board of Education April 20, 2023.** Index page:
+https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/history-and-social-science/standards-of-learning-1276.
+Items sample Kindergarten, Grade 4 (Virginia Studies) and Grade 5 (US History to 1865), not
+every grade in the band:
+
+- **K.5** — the roles of important community members (medical personnel, first responders,
+  teachers, business leaders).
+- **K.7** — maps and globes: similarities/differences, basic symbols.
+- **VS.1** — Virginia's five geographic regions and their influence on Virginia history.
+- **VS.5** — Virginia's role in the American Revolution, including the victory at Yorktown.
+- **USI.5/6** — Colonial America and the American Revolution, including the Declaration of
+  Independence.
+- **USI.9** — the Civil War (began 1861).
+
+## Middle school history/social science (6-8 Virginia SOL) — `packs/history/courses/va-sol-middle/`
+
+Same source document. Grade 6 is US History 1865-present (USII), Grade 7 is Civics and
+Economics (CE), Grade 8 is World Geography (WG):
+
+- **USII.1** — westward expansion after the mid-19th century and its motivations.
+- **USII.2** — the ongoing effects of Reconstruction, including Lincoln's assassination.
+- **CE.1** — foundations of American constitutional democracy, including the Constitution's
+  Preamble.
+- **CE.6** — citizenship, including First Amendment rights (speech, press, assembly, petition,
+  religion).
+- **CE.11** — economic decision-making; scarcity means every choice has an opportunity cost.
+- **WG.6** — the regions of Russia and Central Asia.
+
+## High school history/social science (World History I/II, Virginia and US History, Government) — `packs/history/courses/va-sol-high/`
+
+Same source document, drawing on the high-school course standards:
+
+- **WHI.1** — the Paleolithic Era into the Neolithic Era; technological/social developments
+  giving rise to settled life.
+- **WHII.1** — the political, cultural, geographic and economic conditions of the world around
+  1500 A.D., including major world religions.
+- **VUS.1** — early North America, including entrepreneurial early explorers such as Ponce de
+  León.
+- **VUS.10** — westward movement's effect on Indigenous peoples in the late 19th century,
+  including the Battle of Little Bighorn.
+- **GOVT.1** — foundations of American constitutional government, including its roots in
+  Athenian democracy and the Roman Republic.
+
+## History/social science test-out ladder (K-12) — `packs/history/courses/test-out-ladder/`
+
+Adds no new facts: every item is the exact same object (same id, same SOL citation) reused from
+the elementary, middle or high-school course above, strung into one rising climb (stage 1 = K,
+stage 2 = Virginia Studies/US History I, stage 3 = 6-8, stage 4 = 9-12). See those three
+courses' entries above for sourcing. No GED Social Studies track exists in this pack yet.

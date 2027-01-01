@@ -1,0 +1,135 @@
+{
+  "$comment": "The course catalog for the history pack. A course whose id is in courses/index.js shows as released by itself; never type \"released\". AvioWeave Public School is a working codename, not yet confirmed by Lewis.",
+  "statuses": {
+    "released": "Released",
+    "building": "Building",
+    "planned": "Coming soon",
+    "considering": "Considering",
+    "bonus": "Bonus"
+  },
+  "sections": [
+    {
+      "id": "curriculum",
+      "title": "Courses",
+      "line": "The courses in teaching order.",
+      "plannedLine": "Next on the list."
+    }
+  ],
+  "groups": [
+    {
+      "slug": "by-band",
+      "title": "Virginia History/Social Science SOL, by grade band",
+      "order": 1,
+      "art": null,
+      "line": "What Virginia's 2023 History and Social Science Standards of Learning expect, grouped elementary / middle / high -- study aid only, sourced live from VDOE."
+    },
+    {
+      "slug": "ladder",
+      "title": "The test-out ladder",
+      "order": 2,
+      "art": null,
+      "line": "One climb from Kindergarten to 12th grade. Start anywhere; it finds where you place."
+    }
+  ],
+  "paths": [
+    {
+      "id": "history-study",
+      "title": "Virginia history/social science study aid, K-12",
+      "line": "The topics a K-12 student or an adult learner runs into across Virginia's History and Social Science Standards of Learning (study aid only; this does not issue any credential or satisfy any required assessment). No GED Social Studies track yet.",
+      "courses": [
+        "va-sol-elementary",
+        "va-sol-middle",
+        "va-sol-high",
+        "test-out-ladder"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "va-sol-elementary",
+      "title": "Elementary history/social science (K-5 Virginia SOL)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "by-band",
+      "summary": "Community roles and maps (Kindergarten), Virginia's geography and the Revolutionary War (Virginia Studies, Grade 4), and the Declaration of Independence and the Civil War (US History to 1865, Grade 5) -- a sample across Virginia's K-5 History and Social Science Standards of Learning (2023).",
+      "notes": "",
+      "cover": [
+        "Important roles in a community (K.5)",
+        "Maps vs. globes (K.7)",
+        "Virginia's five geographic regions (VS.1)",
+        "Virginia's role in the American Revolution: Yorktown (VS.5)",
+        "The Declaration of Independence (USI.5/6)",
+        "The Civil War begins, 1861 (USI.9)"
+      ],
+      "related": ["test-out-ladder"],
+      "sources": [
+        "Virginia Department of Education, History and Social Science Standards of Learning for Virginia Public Schools (approved April 20, 2023)"
+      ],
+      "art": false
+    },
+    {
+      "id": "va-sol-middle",
+      "title": "Middle school history/social science (6-8 Virginia SOL)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "by-band",
+      "summary": "Westward expansion and Reconstruction (US History 1865-present, Grade 6), the Constitution, citizenship and economics (Civics and Economics, Grade 7), and world regions (World Geography, Grade 8) -- a sample across Virginia's 6-8 History and Social Science Standards of Learning (2023).",
+      "notes": "",
+      "cover": [
+        "Westward expansion after the mid-19th century (USII.1)",
+        "The effects of Reconstruction (USII.2)",
+        "The foundations of American constitutional government (CE.1)",
+        "Citizenship and First Amendment rights (CE.6)",
+        "Economic decision-making and opportunity cost (CE.11)",
+        "The regions of Russia and Central Asia (WG.6)"
+      ],
+      "related": ["va-sol-elementary", "va-sol-high", "test-out-ladder"],
+      "sources": [
+        "Virginia Department of Education, History and Social Science Standards of Learning for Virginia Public Schools (approved April 20, 2023)"
+      ],
+      "art": false
+    },
+    {
+      "id": "va-sol-high",
+      "title": "High school history/social science (9-12 Virginia SOL: World History I/II, Virginia and US History, Government)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "by-band",
+      "summary": "The Paleolithic-to-Neolithic transition and the world around 1500 A.D. (World History I/II), early explorers and westward expansion's effect on Indigenous peoples (Virginia and US History), and the ancient roots of American government (Government) -- a sample across Virginia's high school History and Social Science Standards of Learning (2023).",
+      "notes": "",
+      "cover": [
+        "From the Paleolithic into the Neolithic Era (WHI.1)",
+        "The world around 1500 A.D. and its major religions (WHII.1)",
+        "Early explorers of the Americas (VUS.1)",
+        "The Battle of Little Bighorn and westward expansion (VUS.10)",
+        "Athenian democracy and the Roman Republic as foundations of American government (GOVT.1)"
+      ],
+      "related": ["va-sol-middle", "test-out-ladder"],
+      "sources": [
+        "Virginia Department of Education, History and Social Science Standards of Learning for Virginia Public Schools (approved April 20, 2023)"
+      ],
+      "art": false
+    },
+    {
+      "id": "test-out-ladder",
+      "title": "History/social science test-out ladder (K-12)",
+      "section": "curriculum",
+      "status": "building",
+      "group": "ladder",
+      "summary": "One rising climb strung from items across the K-5, 6-8 and 9-12 banks, so a learner finds exactly where they place instead of a single pass/fail grade check.",
+      "notes": "Reuses the elementary/middle/high item banks; adds no new facts of its own.",
+      "cover": [
+        "Starts at Kindergarten-level community and map skills",
+        "Climbs through Virginia Studies and US History to 1865",
+        "Reaches US History 1865-present, Civics and Economics, World Geography",
+        "Tops out at World History, Virginia/US History and Government",
+        "Shows your reached stage, not a grade"
+      ],
+      "related": ["va-sol-elementary", "va-sol-middle", "va-sol-high"],
+      "sources": [
+        "Virginia Department of Education, History and Social Science Standards of Learning for Virginia Public Schools (approved April 20, 2023)"
+      ],
+      "art": false
+    }
+  ]
+}
