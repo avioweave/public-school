@@ -283,6 +283,9 @@ body.landing { background: var(--l-bg); }
 body.landing .foot { max-width: 1500px; width: 100%; margin: 0 auto; padding: 18px 4vw 14px; }
 .landing-view { display: block; flex: 1; width: 100%; max-width: 1500px; margin: 0 auto; padding: 36px 4vw 12px;
   }
+.landing-hero { margin: 0 0 22px; }
+.landing-hero-img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover;
+  border-radius: 16px; border: 1px solid var(--l-line); }
 .landing-head h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.035em; line-height: 1.1; }
 .landing-head h1 span { color: var(--l-accent); }
 .landing-intro { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 70ch; }

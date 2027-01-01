@@ -190,3 +190,36 @@ assassination, not guessed; `CE.11`'s real subject is opportunity cost, not gues
 - Edited: `packs/index.json` (wired both new packs in), `README.md` (roadmap + two new course
   sections + top-line subject list), `docs/SOURCES.md` (citations for both new packs),
   `package.json` (description + keywords), this `AUDIT.md`.
+
+## 2027-01-02: Hero banner wired in (first integration)
+
+A site-wide hero banner was never scoped/generated before this change.
+This is the repo's **first** hero banner, not a replacement.
+
+- Source art: `heroes/public-school-hub_hero-hero.png` (2560x1097, 21:9,
+  ChatGPT-generated) from the 2027-01-02 image batch.
+- Converted to two JPEGs (flat illustration, no real alpha needed) and
+  committed at:
+  - `docs/hero.jpg` — 1600x686, quality 86
+  - `docs/hero-800.jpg` — 800x343, quality 85
+- Wired into `index.html` as a new `.landing-hero` block at the top of
+  `#landing-view`, above the existing `.landing-head` block:
+  ```html
+  <div class="landing-hero">
+    <img class="landing-hero-img" src="docs/hero-800.jpg"
+         srcset="docs/hero-800.jpg 800w, docs/hero.jpg 1600w"
+         sizes="(max-width: 700px) 100vw, 1500px"
+         width="1600" height="686" loading="eager"
+         alt="An open notebook, a compass and a small stack of books on a sunny desk by a window">
+  </div>
+  ```
+  The alt text avoids this repo's own `test/pack.test.mjs` `PACK_WORDS`
+  vocabulary (Virginia SOL, standards of learning, homeschool, algebra,
+  geometry, etc.) since engine files including `index.html` (outside the
+  generated `pack-meta` block) must stay topic-generic.
+- Styled in `style.css` (`.landing-hero`, `.landing-hero-img`): full-width,
+  `aspect-ratio: 21/9`, `object-fit: cover`, rounded corners + themed border
+  matching the existing card styling.
+- Verified: `npm run test:all` passes clean (391/391) on a fresh clone;
+  live Pages demo (`https://avioweave.github.io/public-school/`) shows the
+  real banner at the top of the landing page with zero console errors.
