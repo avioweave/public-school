@@ -120,6 +120,6 @@ export default {
   keysLine: 'Keys: 1-4 pick an answer \u00b7 ?: show the answer \u00b7 Esc: pause',
   sources: [
     { title: 'Virginia Department of Education: Science Standards of Learning for Virginia Public Schools (October 2018)', url: 'https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning' },
-    { title: 'Code of Virginia \\u00a7 22.1-254.1 \\u2014 homeschool annual assessment requirement', url: 'https://law.lis.virginia.gov/vacode/22.1-254.1/' }
+    { title: 'Code of Virginia \u00a7 22.1-254.1 \u2014 homeschool annual assessment requirement', url: 'https://law.lis.virginia.gov/vacode/22.1-254.1/' }
   ]
 };
