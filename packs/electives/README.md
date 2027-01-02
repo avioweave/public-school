@@ -1,4 +1,4 @@
-# Electives: Typing / Keyboarding Basics, Public Speaking Basics & Economics/Personal Finance Basics
+# Electives: Typing / Keyboarding, Public Speaking, Economics/Personal Finance & Cybersecurity Basics
 
 > **Working codename -- not yet confirmed by Lewis Moten.** Part of
 > [AvioWeave Public School](../../README.md) (working codename), scoped in
@@ -12,7 +12,7 @@ https://avioweave.github.io/public-school/?pack=electives
 any required assessment.** No attendance tracking anywhere; only a
 per-subject growth-over-time view (`#/progress`).
 
-## Why these two courses
+## Why these courses
 
 Warren County Public Schools' own published 2026-27 Program of Studies
 (wcpsva.org/programofstudies, fetched live for both the High School and
@@ -20,9 +20,9 @@ Middle School PDFs, not from memory) lists real Business/Tech electives
 (Accounting, Entrepreneurship Education, Computer Information Systems and
 more) and names touch keyboarding as a skill those courses assume or teach
 early on -- but it does not list typing itself as a standalone elective, and
-it has **no standalone "Public Speaking" elective** either. Both courses
-here are built honestly around what WCPS's real document actually says,
-not around an assumed course catalog:
+it has **no standalone "Public Speaking" elective** either. These courses
+are built honestly around what WCPS's real document actually says, not
+around an assumed course catalog:
 
 - **Typing / Keyboarding Basics** is not itself a WCPS course, but touch
   keyboarding is a named prerequisite for WCPS's own "Computer Information
@@ -49,13 +49,21 @@ not around an assumed course catalog:
   credential requirement for students entering ninth grade 2013-14 or
   later, plus this specific course's own state-approved industry-credential
   requirement).
+- **Cybersecurity Basics** draws on WCPS's own "Fundamentals of
+  Cybersecurity" course (6302C, grades 9-12, Business and Information
+  Technology), whose description names "the principles of cybersecurity"
+  and "threats and protective measures" -- the real items are general,
+  uncontroversial cybersecurity fundamentals (passwords, MFA, phishing,
+  malware, updates, public Wi-Fi, social engineering, backups, privacy
+  settings) cross-checked against CISA's published consumer guidance.
 
-## Why typing is built differently (and the other course is not)
+## Why typing is built differently (and the other courses are not)
 
 Every other course in this entire repo -- every Math course, and this
-pack's own Public Speaking Basics -- is a **flashcard/quiz**: one fact or
-skill per item, answered with a single key press or a multiple-choice pick
-(`key` or `choose`), checked once, then the next prompt. That fits testing
+pack's own Public Speaking, Economics/Personal Finance and Cybersecurity
+Basics courses -- is a **flashcard/quiz**: one fact or skill per item,
+answered with a single key press or a multiple-choice pick (`key` or
+`choose`), checked once, then the next prompt. That fits testing
 *knowledge* (do you know the fact?).
 
 Touch typing is not knowledge to recall; it is a **continuous motor skill**
@@ -116,21 +124,31 @@ course's own code/grade-band/credit facts, and its graduation-requirement
 note (the board-approved CTE credential requirement plus this course's own
 state-approved industry-credential requirement).
 
+### Cybersecurity Basics -- `cybersecurity-basics`
+
+Ten flashcard/quiz items: strong passwords, multi-factor authentication,
+phishing, malware types, software updates, public Wi-Fi risk, social
+engineering, backups, privacy settings, and WCPS's own Fundamentals of
+Cybersecurity course description.
+
 ## Tests
 
 ```sh
-npm test                                          # unit tests: this pack's manifest + all three courses' facts and contracts
+npm test                                          # unit tests: this pack's manifest + all four courses' facts and contracts
 npm run test:course -- typing-basics              # + the typing course's own browser suite (real keystroke capture)
 npm run test:course -- public-speaking-basics
 npm run test:course -- economics-personal-finance
+npm run test:course -- cybersecurity-basics
 npm run test:all                                  # everything, across every pack
 ```
 
-`test/typing-basics.test.mjs`, `test/public-speaking-basics.test.mjs` and
-`test/economics-personal-finance.test.mjs` are this pack's unit tests;
+`test/typing-basics.test.mjs`, `test/public-speaking-basics.test.mjs`,
+`test/economics-personal-finance.test.mjs` and
+`test/cybersecurity-basics.test.mjs` are this pack's unit tests;
 `packs/electives/courses/typing-basics/course.browser.mjs`,
-`packs/electives/courses/public-speaking-basics/course.browser.mjs` and
-`packs/electives/courses/economics-personal-finance/course.browser.mjs`
+`packs/electives/courses/public-speaking-basics/course.browser.mjs`,
+`packs/electives/courses/economics-personal-finance/course.browser.mjs` and
+`packs/electives/courses/cybersecurity-basics/course.browser.mjs`
 are its browser suites. `scripts/test.mjs` discovers every pack's courses
 from each pack's own `courses/index.js` registry (not a hardcoded list),
 so `npm run test:all` exercises this pack automatically.

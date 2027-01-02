@@ -179,8 +179,8 @@ Adds no new facts of its own.
 
 ## Electives pack — `packs/electives/` (`?pack=electives`)
 
-A third, separate pack: Business/Tech and Communication elective skills, sourced from Warren
-County Public Schools' own published Program of Studies. Open it at
+A third, separate pack: Business/Tech, Communication, Finance and Cybersecurity elective skills,
+sourced from Warren County Public Schools' own published Program of Studies. Open it at
 https://avioweave.github.io/public-school/?pack=electives. Full detail, sourcing and why its
 typing course is built differently from every flashcard/quiz course in this repo:
 [packs/electives/README.md](packs/electives/README.md).
@@ -192,6 +192,14 @@ typing course is built differently from every flashcard/quiz course in this repo
 - **Public Speaking Basics** — `public-speaking-basics`: flashcard/quiz style, like every math
   and reading course, covering speech structure, audience awareness, delivery and WCPS's own
   Theatre/Drama course descriptions (WCPS has no standalone Public Speaking elective).
+- **Economics and Personal Finance Basics** — `economics-personal-finance`: flashcard/quiz style,
+  covering the five roles WCPS names (consumer, saver, investor, entrepreneur, active citizen),
+  markets, global interconnection and human capital, grounded in WCPS's own standalone Economics
+  and Personal Finance course (6120C, Grades 11-12, a graduation requirement).
+- **Cybersecurity Basics** — `cybersecurity-basics`: flashcard/quiz style, covering strong
+  passwords, multi-factor authentication, phishing, malware, updates, public Wi-Fi risk, social
+  engineering, backups and privacy settings, grounded in WCPS's own Fundamentals of Cybersecurity
+  course (6302C).
 
 ## Roadmap (not built yet)
 

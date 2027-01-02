@@ -7,8 +7,8 @@
     "accent": "Weave",
     "product": "Public School"
   },
-  "tagline": "Skill-practice electives: real touch-typing drills with live WPM and accuracy, plus public-speaking fundamentals -- study aid only, never a substitute for a real elective.",
-  "description": "A study aid (not a substitute for school, a diploma, the GED exam, or any required assessment) covering Business/Tech and Communication elective skills: touch-typing practice with real keystroke capture and live WPM/accuracy scoring, and public-speaking fundamentals (structure, audience awareness, delivery) grounded in Warren County Public Schools' own published Program of Studies plus general, uncontroversial public-speaking practice.",
+  "tagline": "Skill-practice electives: real touch-typing drills with live WPM and accuracy, plus public-speaking, economics/personal finance and cybersecurity fundamentals -- study aid only, never a substitute for a real elective.",
+  "description": "A study aid (not a substitute for school, a diploma, the GED exam, or any required assessment) covering Business/Tech, Communication, Finance and Cybersecurity elective skills: touch-typing practice with real keystroke capture and live WPM/accuracy scoring, public-speaking fundamentals, economics/personal finance basics, and cybersecurity basics -- all grounded in Warren County Public Schools' own published Program of Studies plus general, uncontroversial fundamentals.",
   "palette": {
     "--bg": "#1a1308",
     "--panel": "#241a0c",
@@ -46,7 +46,7 @@
     },
     {
       "what": "Item content",
-      "who": "Written for this pack from Warren County Public Schools' own published 2026-27 Program of Studies (Business & Information Technology and Theatre/Drama course descriptions) and general public-speaking fundamentals"
+      "who": "Written for this pack from Warren County Public Schools' own published 2026-27 Program of Studies (Business & Information Technology, Theatre/Drama, and Economics and Personal Finance course descriptions), general public-speaking fundamentals, FDIC Money Smart / Council for Economic Education personal-finance fundamentals, and CISA consumer cybersecurity guidance"
     }
   ],
   "docs": "https://github.com/avioweave/public-school/blob/main/docs/BUILD-YOUR-OWN.md",

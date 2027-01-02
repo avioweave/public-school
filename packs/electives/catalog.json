@@ -36,17 +36,25 @@
       "order": 3,
       "art": null,
       "line": "WCPS's own standalone Economics and Personal Finance elective (6120C, Grades 11-12): the five roles it teaches, markets, the global economy, human capital, and the course's own graduation-requirement note."
+    },
+    {
+      "slug": "cybersecurity",
+      "title": "Cybersecurity",
+      "order": 4,
+      "art": null,
+      "line": "The fundamentals behind WCPS's own Fundamentals of Cybersecurity elective: passwords, MFA, phishing, malware and safe habits."
     }
   ],
   "paths": [
     {
       "id": "electives-study",
       "title": "Electives skill practice",
-      "line": "A real typing-practice drill, public-speaking fundamentals and economics/personal-finance basics, by way of WCPS's own published elective course descriptions (study aid only; this does not issue any credential).",
+      "line": "A real typing-practice drill, public-speaking fundamentals, economics/personal-finance basics and cybersecurity basics, by way of WCPS's own published elective and required course descriptions (study aid only; this does not issue any credential).",
       "courses": [
         "typing-basics",
         "public-speaking-basics",
-        "economics-personal-finance"
+        "economics-personal-finance",
+        "cybersecurity-basics"
       ]
     }
   ],
@@ -110,9 +118,33 @@
         "The statewide board-approved CTE credential graduation requirement (students entering 9th grade 2013-14+)",
         "The course's own state-approved industry credential requirement"
       ],
-      "related": ["public-speaking-basics", "typing-basics"],
+      "related": ["cybersecurity-basics", "public-speaking-basics", "typing-basics"],
       "sources": [
         "Warren County Public Schools, 2026-27 High School Program of Studies (PDF), 'Economics and Personal Finance' course listing, page 22 (fetched live from wcpsva.org/programofstudies)"
+      ],
+      "art": false
+    },
+    {
+      "id": "cybersecurity-basics",
+      "title": "Cybersecurity Basics",
+      "section": "curriculum",
+      "status": "building",
+      "group": "cybersecurity",
+      "summary": "Strong passwords, multi-factor authentication, phishing, malware types, software updates, public Wi-Fi risk, social engineering, backups and privacy settings -- the fundamentals behind WCPS's own Fundamentals of Cybersecurity course (6302C, grades 9-12).",
+      "notes": "",
+      "cover": [
+        "Strong, unique passwords",
+        "Multi-factor authentication (MFA)",
+        "Phishing",
+        "Malware: viruses, ransomware, spyware",
+        "Software updates patch security holes",
+        "Public Wi-Fi risk, social engineering",
+        "Backups and privacy settings"
+      ],
+      "related": ["economics-personal-finance", "typing-basics"],
+      "sources": [
+        "Warren County Public Schools, 2026-27 Program of Studies (High School): Fundamentals of Cybersecurity course description (6302C, grades 9-12, Business and Information Technology)",
+        "CISA (Cybersecurity and Infrastructure Security Agency), published consumer cybersecurity guidance"
       ],
       "art": false
     }
