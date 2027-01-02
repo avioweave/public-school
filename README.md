@@ -1,6 +1,6 @@
 # AvioWeave Public School: Math, Reading/Language Arts, Electives, Science & History/Social Science
 
-> **Working codename \u2014 not yet confirmed by Lewis Moten.** "AvioWeave Public School" follows this
+> **Working codename — not yet confirmed by Lewis Moten.** "AvioWeave Public School" follows this
 > repo's own `project-naming` convention (namespace-qualified under `avioweave/`, lighter vetting,
 > labeled unconfirmed everywhere) and may be renamed before it's considered final.
 
@@ -10,7 +10,7 @@
 
 **A study aid for what Virginia's Standards of Learning (SOL), the GED exam and a homeschool
 achievement test actually expect across math, reading/language arts, science and history/social
-science \u2014 never actual educational material, a classroom substitute, or a test substitute.** Built
+science — never actual educational material, a classroom substitute, or a test substitute.** Built
 on the same drill engine as
 [AvioWeave Ground School](https://github.com/avioweave/ground-school) (flight training),
 [AvioWeave Boating School](https://github.com/avioweave/boating-school) (boating safety) and
@@ -20,7 +20,7 @@ assessment-target code it studies for.
 
 Live: https://avioweave.github.io/public-school/
 
-**Every page and every course footer says so in plain language: study aid only \u2014 not a substitute
+**Every page and every course footer says so in plain language: study aid only — not a substitute
 for school, a diploma, the GED exam, or any required assessment.** See
 [docs/SOURCES.md](docs/SOURCES.md) for exactly which VDOE and GED Testing Service documents were
 fetched live (not from memory) and the real standard/assessment-target code behind every item.
@@ -36,7 +36,7 @@ Science and History/Social Science are now live; the full GED 4-subject set (Mat
 Reasoning, RLA and Science exist so far; Social Studies still queued) and a VA
 homeschool-annual-assessment practice track are still queued next. Reading/Language Arts was the
 second subject built because
-Virginia's homeschool annual-assessment exemption (Code of Virginia \u00a7 22.1-254.1)
+Virginia's homeschool annual-assessment exemption (Code of Virginia § 22.1-254.1)
 requires a nationally-normed achievement test or evaluator letter covering core subjects, and
 reading/language arts plus math are exactly those two core subjects. Electives (section 8 of the
 education plan) is sourced from Warren County Public Schools' own published Program of Studies.
@@ -56,28 +56,28 @@ an attendance log.
 
 ## Courses
 
-### Elementary math (K-5 Virginia SOL) \u2014 `va-sol-elementary`
+### Elementary math (K-5 Virginia SOL) — `va-sol-elementary`
 
-Counting and shapes through fractions, prime numbers and order of operations \u2014 a sample across
-Kindergarten, Grade 3 and Grade 5 (not every grade in the band). See
+Counting and shapes through fractions, area, solid figures and order of operations — a sample
+across Kindergarten, Grade 3, Grade 4 and Grade 5 (not every grade in the band). See
 [docs/SOURCES.md](docs/SOURCES.md) for the exact SOL codes and source document.
 
-### Middle school math (6-8 Virginia SOL) \u2014 `va-sol-middle`
+### Middle school math (6-8 Virginia SOL) — `va-sol-middle`
 
-Integers, scientific notation, proportional reasoning and similar figures \u2014 a sample across Grade
+Integers, scientific notation, proportional reasoning and similar figures — a sample across Grade
 6 and Grade 7.
 
-### High school math (9-12 Virginia SOL) \u2014 `va-sol-high`
+### High school math (9-12 Virginia SOL) — `va-sol-high`
 
 Algebra 1, Geometry and one Algebra 2 item: factoring, linear and quadratic functions, triangle
 relationships, right-triangle trigonometry, and simplifying radical expressions.
 
-### Math test-out ladder (K-12) \u2014 `test-out-ladder`
+### Math test-out ladder (K-12) — `test-out-ladder`
 
 The "are you smarter than a 5th grader" hook, but with real placement instead of a binary
 pass/fail: one rising climb strung from the three courses above (stage 1 = K, stage 2 = 3-5, stage
 3 = 6-8, stage 4 = 9-12), so an adult or student finds exactly where they place. It adds no new
-facts of its own \u2014 every item is the same object (same id, same SOL citation) as its source course.
+facts of its own — every item is the same object (same id, same SOL citation) as its source course.
 
 ### GED Mathematical Reasoning — `ged-math-reasoning`
 
@@ -223,7 +223,7 @@ track (reading/language arts + math only, styled after a nationally-normed achie
 format); cross-links to Blue Ridge Technical Center / CTE pathways already covered by sibling
 repos (automotive \u2192 `driving-school`, etc); and an "age mode" concept for the shared drill
 engine itself, since a 2nd-grader learning phonics needs different pacing/feedback than an adult
-GED learner \u2014 flagged as a genuine new engine capability, not something any existing course
+GED learner — flagged as a genuine new engine capability, not something any existing course
 already has.
 
 ## Files duplicated from the other AvioWeave schools (to collapse into a shared dependency later)
@@ -233,16 +233,16 @@ Copied as-is from `avioweave/driving-school` (itself copied from `avioweave/boat
 
 - `src/app.js`, `src/catalog-view.js`, `src/catalog-data.js`, `src/progress-view.js`, `src/progress.js`,
   `src/session.js`, `src/pack.js`, `src/storage.js`, `src/keys.js`, `src/scheduler.js`, `src/drill.js`,
-  `src/scorer.js`, `src/audio.js`, `src/figures.js` \u2014 the whole pack-neutral engine.
+  `src/scorer.js`, `src/audio.js`, `src/figures.js` — the whole pack-neutral engine.
 - `src/tools/index.js` and `src/tools/dial/` — the tool registry and the dial reference tool,
   copied in but not used by any course yet, kept for parity with the other schools.
-- `vendor/anywhere-store/` \u2014 the IndexedDB/localStorage progress store.
+- `vendor/anywhere-store/` — the IndexedDB/localStorage progress store.
 - `style.css`, `index.html`.
-- `templates/starter-pack/` \u2014 the copy-me example pack, used as-is.
-- `test/lib/harness.mjs`, `test/leak-rule.mjs` \u2014 the browser-test harness and the "no question
+- `templates/starter-pack/` — the copy-me example pack, used as-is.
+- `test/lib/harness.mjs`, `test/leak-rule.mjs` — the browser-test harness and the "no question
   answers itself" rule, shared verbatim.
-- `scripts/pack-meta.mjs` \u2014 writes `index.html`'s `<head>` meta block from the default pack.
-- `docs/COURSE-API.md`, `docs/BUILD-YOUR-OWN.md` \u2014 the course-authoring and pack-authoring guides
+- `scripts/pack-meta.mjs` — writes `index.html`'s `<head>` meta block from the default pack.
+- `docs/COURSE-API.md`, `docs/BUILD-YOUR-OWN.md` — the course-authoring and pack-authoring guides
   (lightly adapted for this repo's pack id).
 
 **Written new for this repo:** `packs/math/`, `packs/reading/`, `packs/electives/`,
@@ -275,5 +275,5 @@ npm run test:framework                             # the platform suite (packs, 
 npm run test:all                                   # everything, every pack
 ```
 
-MIT licensed (see [LICENSE](LICENSE)). **Study aid only \u2014 not a substitute for school, a diploma,
+MIT licensed (see [LICENSE](LICENSE)). **Study aid only — not a substitute for school, a diploma,
 the GED exam, or any required assessment.**

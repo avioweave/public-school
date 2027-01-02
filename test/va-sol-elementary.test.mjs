@@ -17,6 +17,30 @@ test('facts: 7 x 8 = 56, cited to SOL 3.CE.2', () => {
   assert.equal(item.options[item.correct], '56');
 });
 
+test('facts: 9 x 12 = 108, cited to SOL 4.CE.2', () => {
+  const item = by('elem-4-mult-facts');
+  assert.equal(item.sol, '4.CE.2');
+  assert.equal(item.options[item.correct], '108');
+});
+
+test('facts: 3/4 is greater than 3/8 (same numerator), cited to SOL 4.NS.3', () => {
+  const item = by('elem-4-fraction-compare');
+  assert.equal(item.sol, '4.NS.3');
+  assert.equal(item.options[item.correct], 'The one with denominator 4');
+});
+
+test('facts: a 6x4 rectangle has area 24 square inches, cited to SOL 4.MG.3', () => {
+  const item = by('elem-4-area-perimeter');
+  assert.equal(item.sol, '4.MG.3');
+  assert.equal(item.options[item.correct], '24 square inches');
+});
+
+test('facts: 6 equal square faces/12 edges/8 vertices is a cube, cited to SOL 4.MG.6', () => {
+  const item = by('elem-4-solid-figures');
+  assert.equal(item.sol, '4.MG.6');
+  assert.equal(item.options[item.correct], 'Cube');
+});
+
 test('facts: 17 is prime, 21/24/9 are composite, cited to SOL 5.NS.2', () => {
   const item = by('elem-5-prime');
   assert.equal(item.sol, '5.NS.2');

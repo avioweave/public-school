@@ -22,6 +22,8 @@ const RUNGS = [
   { stage: 1, id: 'elem-k-shapes' },
   { stage: 2, id: 'elem-3-fractions' },
   { stage: 2, id: 'elem-3-mult-facts' },
+  { stage: 2, id: 'elem-4-mult-facts' },
+  { stage: 2, id: 'elem-4-area-perimeter' },
   { stage: 2, id: 'elem-5-prime' },
   { stage: 2, id: 'elem-5-fraction-add' },
   { stage: 3, id: 'mid-6-integers' },

@@ -1,14 +1,17 @@
 // Course: Elementary math (K-5), Virginia 2023 Mathematics Standards of Learning.
-// A sample across the K-5 band (Kindergarten, Grade 3, Grade 5), not the full
-// grade-by-grade curriculum. Study aid only: this does not replace classroom
-// instruction, issue any credential, or satisfy Virginia's required
+// A sample across the K-5 band (Kindergarten, Grade 3, Grade 4, Grade 5), not
+// the full grade-by-grade curriculum. Study aid only: this does not replace
+// classroom instruction, issue any credential, or satisfy Virginia's required
 // homeschool annual assessment (Code of Virginia S 22.1-254.1).
 //
 // Every item cites the real 2023 Virginia Mathematics SOL code it studies for.
 // Fetched live from the VDOE's own published document (not from memory):
 // "Mathematics Standards of Learning for Virginia Public Schools" (August
 // 2023), https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics
-// See docs/SOURCES.md for the exact URL used and the date fetched.
+// The Grade 4 items were added from the grade-specific "2023 Grade 4" PDF
+// (VDOE showpublisheddocument/48926), fetched live via a Wayback Machine
+// snapshot for the same reason as below. See docs/SOURCES.md for the exact
+// URLs used and the dates fetched.
 //
 // K-2 addition/subtraction items (k-add-sub-fact, k-dot-count-fact,
 // g1-add-sub-fact, g2-add-sub-fact) are a PROCEDURAL item type: each draw
@@ -93,6 +96,30 @@ export const ITEMS = [
     options: ['pound', 'inch', 'gallon', 'minute'], correct: 0,
     detail: 'Weight/mass is measured in pounds (U.S. Customary) or kilograms (metric) (SOL 3.MG.1).' },
 
+  { id: 'elem-4-mult-facts', grade: '4', sol: '4.CE.2', label: 'Multiplication facts through 12x12 (4.CE.2)',
+    text: 'Grade 4 math (SOL 4.CE.2) has students recall with automaticity the multiplication facts through 12 x 12 and the corresponding division facts.',
+    question: 'What is 9 x 12?',
+    options: ['108', '96', '120', '99'], correct: 0,
+    detail: '9 x 12 = 108 (SOL 4.CE.2).' },
+
+  { id: 'elem-4-fraction-compare', grade: '4', sol: '4.NS.3', label: 'Comparing fractions with the same numerator (4.NS.3)',
+    text: 'Grade 4 math (SOL 4.NS.3) has students compare fractions with like numerators and unlike denominators by reasoning about the size of the parts: the same number of pieces from a smaller whole is a smaller amount.',
+    question: 'Two fractions both have a numerator of 3. One has denominator 4, the other has denominator 8. Which fraction is greater?',
+    options: ['The one with denominator 4', 'The one with denominator 8', 'They are equal', 'Cannot be compared'], correct: 0,
+    detail: 'Both have 3 parts, but fourths are bigger pieces than eighths, so the fraction with denominator 4 (3/4) is greater than the one with denominator 8 (3/8) (SOL 4.NS.3).' },
+
+  { id: 'elem-4-area-perimeter', grade: '4', sol: '4.MG.3', label: 'Area of a rectangle (4.MG.3)',
+    text: 'Grade 4 math (SOL 4.MG.3) has students develop and use a formula to find the area of a rectangle: multiply its length by its width.',
+    question: 'A rectangle is 6 inches long and 4 inches wide. What is its area?',
+    options: ['24 square inches', '20 square inches', '10 square inches', '48 square inches'], correct: 0,
+    detail: 'Area = length x width = 6 x 4 = 24 square inches (SOL 4.MG.3).' },
+
+  { id: 'elem-4-solid-figures', grade: '4', sol: '4.MG.6', label: 'Identifying solid figures (4.MG.6)',
+    text: 'Grade 4 math (SOL 4.MG.6) has students identify and describe solid figures by their number of faces, edges and vertices.',
+    question: 'A solid figure has 6 faces that are all squares, 12 edges, and 8 vertices. What solid figure is it?',
+    options: ['Cube', 'Square pyramid', 'Sphere', 'Cone'], correct: 0,
+    detail: 'A cube has 6 equal square faces, 12 edges and 8 vertices -- a square pyramid has only 1 square face, a sphere and a cone have no flat faces like this (SOL 4.MG.6).' },
+
   { id: 'elem-5-prime', grade: '5', sol: '5.NS.2', label: 'Prime and composite numbers (5.NS.2)',
     text: 'Grade 5 math (SOL 5.NS.2) has students classify whole numbers up to 100 as prime or composite and determine prime factorization.',
     question: 'Which of these numbers is prime?',
@@ -131,7 +158,7 @@ export const ITEMS = [
     label: 'Addition and subtraction, addends and minuends to 100 (2.CE.1)' }
 ];
 const BY_ID = new Map(ITEMS.map((i) => [i.id, i]));
-const GRADE_COLOR = { K: '#4fd1a5', 1: '#8a6fd1', 2: '#d16f9e', 3: '#f2a900', 5: '#2fb8c9' };
+const GRADE_COLOR = { K: '#4fd1a5', 1: '#8a6fd1', 2: '#d16f9e', 3: '#f2a900', 4: '#c9542f', 5: '#2fb8c9' };
 
 function shuffle(list, rng) {
   const a = list.slice();
@@ -291,7 +318,7 @@ export default {
   id: 'va-sol-elementary',
   kind: 'visual',
   title: 'Elementary math (K-5 Virginia SOL)',
-  summary: 'Counting and shapes through fractions, prime numbers and order of operations -- a sample across the K-5 Virginia Mathematics Standards of Learning (2023).',
+  summary: 'Counting and shapes through fractions, area, solid figures and order of operations -- a sample across the K-5 Virginia Mathematics Standards of Learning (2023).',
   items: ITEMS,
   pools: { all: ITEMS.map((i) => i.id), k: ITEMS.filter((i) => i.grade === 'K').map((i) => i.id),
     g1: ITEMS.filter((i) => i.grade === '1').map((i) => i.id), g2: ITEMS.filter((i) => i.grade === '2').map((i) => i.id) },
@@ -321,6 +348,7 @@ export default {
   keysLine: 'Keys: 1-4 pick an answer \u00b7 ?: show the answer \u00b7 Esc: pause',
   sources: [
     { title: 'Virginia Department of Education: Mathematics Standards of Learning for Virginia Public Schools (August 2023)', url: 'https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics' },
+    { title: 'Virginia Department of Education: 2023 Grade 4 Mathematics Standards of Learning (grade-specific PDF)', url: 'https://www.doe.virginia.gov/home/showpublisheddocument/48926/638603401650470000' },
     { title: 'Code of Virginia \u00a7 22.1-254.1 \u2014 homeschool annual assessment requirement', url: 'https://law.lis.virginia.gov/vacode/22.1-254.1/' }
   ]
 };
