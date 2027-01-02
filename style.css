@@ -278,6 +278,23 @@ body.visual .prompt-text.long.miss, body.visual .prompt-text.long.hit, body.visu
   body.visual .choices.options button { padding-top: 6px; padding-bottom: 6px; }
 }
 
+/* ---- subject switcher: a small pill row on every landing/catalog/progress
+   page (never during a drill) linking to the other packs via ?pack=<id>,
+   preserving the current route (catalog<->catalog, progress<->progress)
+   where it still makes sense, otherwise falling back to that pack's landing. ---- */
+.subject-switcher { display: none; }
+body.landing .subject-switcher {
+  display: flex; flex-wrap: wrap; gap: 8px; max-width: 1500px; margin: 0 auto; padding: 16px 4vw 0;
+}
+.subj-pill {
+  text-decoration: none; color: var(--l-text); background: var(--l-card); border: 1px solid var(--l-line);
+  border-radius: 999px; padding: 6px 16px; font-size: 14px; font-weight: 600; line-height: 1.3;
+}
+.subj-pill:hover { border-color: var(--l-accent); color: var(--l-accent); }
+.subj-pill:focus-visible { outline: 2px solid var(--l-accent); outline-offset: 2px; }
+.subj-pill.active { background: var(--l-accent); color: var(--l-ink); border-color: var(--l-accent); }
+@media (max-width: 580px) { body.landing .subject-switcher { padding: 14px 16px 0; } }
+
 /* ---- landing page: the course catalog (it may scroll; course views may not) ---- */
 body:not(.landing) #landing-view { display: none !important; }
 body.landing > .top, body.landing > .settings, body.landing > #drill-view,

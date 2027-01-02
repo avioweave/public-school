@@ -10,6 +10,25 @@
 // 2023), https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics
 // See docs/SOURCES.md for the exact URL used and the date fetched.
 //
+// K-2 addition/subtraction items (k-add-sub-fact, k-dot-count-fact,
+// g1-add-sub-fact, g2-add-sub-fact) are a PROCEDURAL item type: each draw
+// calls rollFact() to pick a fresh random fact instead of reading a fixed
+// array entry, so the same item never shows the identical pair of numbers
+// twice in a row (checked against the previous draw for that item id).
+// The number ranges cite the real 2023 VDOE Computation and Estimation (CE)
+// standard for each grade (fetched live from the same VDOE document above):
+//   K.CE.1  "...addition and subtraction with whole numbers within 10."
+//   1.CE.1  "...addition and subtraction facts within 10 ... using addition
+//            and subtraction with whole numbers within 20."
+//   2.CE.1  "...addition and subtraction facts within 20 ... using addition
+//            and subtraction with whole numbers where addends or minuends
+//            do not exceed 100."
+// k-dot-count-fact additionally renders the two operands as SVG dot groups
+// (renderDots(), reusing the renderScene() picture slot below) with no
+// numbers or text baked into the image, so a kindergartner can count dots
+// instead of reading digits; its on-screen question is number-free too
+// ("How many in all?" / "How many are left?").
+//
 // It imports nothing, so it can be copied as-is into another pack.
 
 // ---- items: one thing to learn each, in teaching order --------------------
@@ -96,10 +115,23 @@ export const ITEMS = [
     text: 'Grade 5 math (SOL 5.CE.1) has students solve single-step and multistep problems using addition, subtraction, multiplication and division of whole numbers.',
     question: 'What is 24 x 13?',
     options: ['312', '288', '302', '325'], correct: 0,
-    detail: '24 x 13 = 24 x 10 + 24 x 3 = 240 + 72 = 312 (SOL 5.CE.1).' }
+    detail: '24 x 13 = 24 x 10 + 24 x 3 = 240 + 72 = 312 (SOL 5.CE.1).' },
+
+  // ---- procedural K-2 addition/subtraction facts (see the file header) ----
+  // fact: true marks these for makePrompt(); there is no fixed text/options/correct
+  // -- rollFact()/proceduralFactPrompt() below generate a new pair of numbers
+  // (and the four answer choices) every time the item is drawn.
+  { id: 'k-add-sub-fact', grade: 'K', sol: 'K.CE.1', fact: true, max: 10, capKind: 'sum',
+    label: 'Addition and subtraction within 10 (K.CE.1)' },
+  { id: 'k-dot-count-fact', grade: 'K', sol: 'K.CE.1', fact: true, max: 10, capKind: 'sum', dots: true,
+    label: 'Counting dots to add and subtract within 10 (K.CE.1)' },
+  { id: 'g1-add-sub-fact', grade: '1', sol: '1.CE.1', fact: true, max: 20, capKind: 'sum',
+    label: 'Addition and subtraction facts within 20 (1.CE.1)' },
+  { id: 'g2-add-sub-fact', grade: '2', sol: '2.CE.1', fact: true, max: 100, capKind: 'operand',
+    label: 'Addition and subtraction, addends and minuends to 100 (2.CE.1)' }
 ];
 const BY_ID = new Map(ITEMS.map((i) => [i.id, i]));
-const GRADE_COLOR = { K: '#4fd1a5', 3: '#f2a900', 5: '#2fb8c9' };
+const GRADE_COLOR = { K: '#4fd1a5', 1: '#8a6fd1', 2: '#d16f9e', 3: '#f2a900', 5: '#2fb8c9' };
 
 function shuffle(list, rng) {
   const a = list.slice();
@@ -123,7 +155,73 @@ function factPrompt(item, rng) {
     check: (i) => ({ correct: i === right, expected: right, detail: item.detail })
   };
 }
-function makePrompt(item, rng) { return factPrompt(item, rng); }
+function makePrompt(item, rng) { return item.fact ? proceduralFactPrompt(item, rng) : factPrompt(item, rng); }
+
+// ---- procedural K-2 addition/subtraction facts ----------------------------
+// A fresh random fact every draw (see the file header for the real SOL
+// ranges). lastFact remembers the previous pair per item id (in-memory only,
+// not persisted) so the same item never asks the identical numbers twice in
+// a row.
+const lastFact = new Map();
+
+// Spelled out, not a digit: a K-2 fact's answer (0-9) can equal the grade's
+// own number, so a heading like "Grade 1 math" would leak answer "1".
+const FACT_TOPIC = { K: 'Kindergarten addition and subtraction', 1: 'Grade one addition and subtraction', 2: 'Grade two addition and subtraction' };
+
+function randInt(rng, min, max) { return min + Math.floor(rng() * (max - min + 1)); }
+
+function rollFact(item, rng) {
+  const op = rng() < 0.5 ? '+' : '-';
+  let a, b;
+  if (item.capKind === 'operand') {
+    // 2.CE.1: addends or minuends do not exceed item.max (100). Both operands
+    // are at least 1 so a plain sum/difference never equals either operand.
+    a = randInt(rng, 1, item.max);
+    b = op === '+' ? randInt(rng, 1, item.max) : randInt(rng, 1, a);
+  } else {
+    // K.CE.1 / 1.CE.1: the sum or difference itself stays within item.max.
+    a = randInt(rng, 1, item.max - 1);
+    b = op === '+' ? randInt(rng, 1, item.max - a) : randInt(rng, 1, a);
+  }
+  return { a, b, op, answer: op === '+' ? a + b : a - b };
+}
+
+// True when the answer's digits would show up verbatim in the question text
+// (e.g. subtraction where a = 2b leaves the answer sitting in the question
+// as the other operand) -- the same "no question answers itself" rule every
+// other course here follows (test/leak-rule.mjs).
+function factLeaks(item, a, b, op, answer) {
+  if (item.dots) return false; // the dot picture carries the numbers; the question text has none
+  return new RegExp(`(^|[^0-9])${answer}([^0-9]|$)`).test(` ${a} ${op} ${b} = ? `);
+}
+
+function proceduralFactPrompt(item, rng) {
+  let fact, key, tries = 0;
+  do {
+    fact = rollFact(item, rng);
+    key = `${fact.op}:${fact.a}:${fact.b}`;
+    tries++;
+  } while (tries < 40 && (key === lastFact.get(item.id) || factLeaks(item, fact.a, fact.b, fact.op, fact.answer)));
+  lastFact.set(item.id, key);
+  const { a, b, op, answer } = fact;
+  const question = item.dots ? (op === '+' ? 'How many in all?' : 'How many are left?') : `${a} ${op} ${b} = ?`;
+  const distractors = new Set();
+  for (let guard = 0; distractors.size < 3 && guard < 60; guard++) {
+    const delta = randInt(rng, 1, 3) * (rng() < 0.5 ? -1 : 1);
+    const d = answer + delta;
+    if (d >= 0 && d !== answer) distractors.add(d);
+  }
+  const values = shuffle([answer, ...distractors], rng);
+  const right = values.indexOf(answer);
+  const options = values.map((v) => ({ label: String(v) }));
+  const scene = item.dots ? { dots: true, a, b, op, itemId: item.id } : { grade: item.grade, itemId: item.id, label: item.label };
+  return {
+    items: [item.id], label: item.label, topic: FACT_TOPIC[item.grade] || 'Addition and subtraction',
+    question, hint: 'Press 1-4.',
+    scene, answer: { type: 'choose', options }, text: String(answer), solution: right,
+    check: (i) => ({ correct: i === right, expected: right, detail: `${a} ${op} ${b} = ${answer} (SOL ${item.sol}).` })
+  };
+}
 
 // ---- drawing ----------------------------------------------------------------
 // A plain badge: the grade band's color, no text (the label never leaks the
@@ -145,10 +243,33 @@ function renderBadge(container, scene, s) {
   svg.append(el('circle', { cx: 60, cy: 60, r: 28, fill: color }));
   container.append(svg);
 }
+// K.CE.1 dot-counting variant (k-dot-count-fact): two groups of plain filled
+// circles, one per operand, with a dashed divider between them -- no digits
+// or text baked into the image, so a kindergartner counts dots instead of
+// reading numbers. Up to 5 dots per row before wrapping to a second row.
+function renderDots(container, scene, s) {
+  container.innerHTML = '';
+  const group = (n, color) => {
+    const g = el('g', {});
+    for (let i = 0; i < n; i++) {
+      const col = i % 5, row = Math.floor(i / 5);
+      g.append(el('circle', { cx: 12 + col * 20, cy: 16 + row * 20, r: 8, fill: color }));
+    }
+    return g;
+  };
+  const svg = el('svg', { viewBox: '0 0 220 100', width: s, height: Math.round(s * 100 / 220), role: 'img', 'aria-label': 'Two groups of dots to count' });
+  const left = group(scene.a, '#4fd1a5');
+  const right = group(scene.b, '#f2a900');
+  right.setAttribute('transform', 'translate(112,0)');
+  svg.append(left, right);
+  svg.append(el('line', { x1: 105, y1: 4, x2: 105, y2: 92, stroke: '#9aa7ad', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+  container.append(svg);
+}
 function renderScene(container, scene, { size = 240, thumb = false } = {}) {
   container.innerHTML = '';
   if (!scene) return;
   const s = thumb ? Math.min(size, 110) : size;
+  if (scene.dots) { renderDots(container, scene, s); return; }
   if (scene.itemId) {
     const img = document.createElement('img');
     // Pack-relative, matching this pack's existing art/ convention (see
@@ -172,17 +293,28 @@ export default {
   title: 'Elementary math (K-5 Virginia SOL)',
   summary: 'Counting and shapes through fractions, prime numbers and order of operations -- a sample across the K-5 Virginia Mathematics Standards of Learning (2023).',
   items: ITEMS,
-  pools: { all: ITEMS.map((i) => i.id), k: ITEMS.filter((i) => i.grade === 'K').map((i) => i.id) },
-  startSet: { all: 3, k: 3 },
+  pools: { all: ITEMS.map((i) => i.id), k: ITEMS.filter((i) => i.grade === 'K').map((i) => i.id),
+    g1: ITEMS.filter((i) => i.grade === '1').map((i) => i.id), g2: ITEMS.filter((i) => i.grade === '2').map((i) => i.id) },
+  startSet: { all: 3, k: 3, g1: 1, g2: 1 },
   levels: [
     { id: 'all', title: 'Elementary math (all grades)', pool: 'all', single: true, make: (ctx) => makePrompt(ctx.pick('all'), ctx.rng) },
-    { id: 'k', title: 'Kindergarten only', pool: 'k', single: true, make: (ctx) => makePrompt(ctx.pick('k'), ctx.rng) }
+    { id: 'k', title: 'Kindergarten only', pool: 'k', single: true, make: (ctx) => makePrompt(ctx.pick('k'), ctx.rng) },
+    { id: 'g1', title: 'Grade 1 addition & subtraction', pool: 'g1', single: true, make: (ctx) => makePrompt(ctx.pick('g1'), ctx.rng) },
+    { id: 'g2', title: 'Grade 2 addition & subtraction', pool: 'g2', single: true, make: (ctx) => makePrompt(ctx.pick('g2'), ctx.rng) }
   ],
   autoLevel() { return this.levels[0]; },
   itemById: (id) => BY_ID.get(id) || null,
   gridLabel: (item) => ({ big: item.grade, small: item.sol }),
   intro(itemId) {
     const item = BY_ID.get(itemId);
+    if (item.fact) {
+      const sample = rollFact(item, Math.random);
+      const text = item.dots
+        ? 'You will see two groups of dots. Count each group. Then add or take away to answer.'
+        : `You will add or subtract two numbers. For example: ${sample.a} ${sample.op} ${sample.b} = ${sample.answer}.`;
+      const scene = item.dots ? { dots: true, a: sample.a, b: sample.b, op: sample.op, itemId: item.id } : { grade: item.grade, itemId: item.id, label: item.label };
+      return { title: item.label, text, scene, answer: String(sample.answer) };
+    }
     return { title: item.label, text: item.text, scene: { grade: item.grade, itemId: item.id, label: item.label }, answer: item.options[item.correct] };
   },
   renderScene,

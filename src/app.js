@@ -22,6 +22,14 @@ const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const rng = makeRng(params.has('seed') ? Number(params.get('seed')) : Date.now());
 
+// Site-wide subject switcher: a small pill per real pack (packs/index.json,
+// minus the "starter" template), shown on every landing/catalog/notes/progress
+// page. Purely a navigation affordance on top of the existing ?pack=<id>
+// mechanism -- it never touches per-pack routing or state.
+const SUBJECT_LABELS = { math: 'Math', reading: 'Reading', science: 'Science', history: 'History', electives: 'Electives' };
+const SUBJECT_ORDER = ['math', 'reading', 'science', 'history', 'electives'];
+let SUBJECT_PACKS = null;
+
 // The test hook exists before the pack loads, so tests can await ready.
 let readyDone, readyFail;
 window.groundSchool = { ready: new Promise((res, rej) => { readyDone = res; readyFail = rej; }) };
@@ -131,6 +139,8 @@ const isVisual = () => state.course.kind === 'visual';
 
 async function init() {
   applyPack();
+  SUBJECT_PACKS = await fetchJson(new URL('packs/index.json', ROOT)).catch(() => null);
+  renderSubjectSwitcher();
   $('version').textContent = VERSION ? 'v' + VERSION : '';
   for (const c of COURSES) $('course').add(new Option(c.title, c.id));
   if (params.has('dev')) for (const c of DEV_COURSES) $('course').add(new Option(c.title, c.id));
@@ -228,6 +238,40 @@ function applyPack() {
   }
   if (!credits.childElementCount) credits.previousElementSibling.hidden = true;
   if (pack.docs) $('build-own-link').href = pack.docs;
+}
+
+// The other packs' ?pack=<id> link preserves the current route where that
+// still makes sense (catalog -> that pack's catalog, progress -> that pack's
+// progress); a single idea's notes page or a course group have no match in
+// another pack, so those fall back to that pack's landing page.
+function subjectHref(id) {
+  const hash = location.hash || '';
+  const cat = catalogRoute(hash);
+  let route = '';
+  if (cat) route = cat.view === 'notes' ? '' : '#/catalog';
+  else if (progressRoute(hash)) route = '#/progress';
+  return `?pack=${encodeURIComponent(id)}${route}`;
+}
+
+function renderSubjectSwitcher() {
+  const wrap = $('subject-switcher');
+  if (!wrap || !SUBJECT_PACKS || !SUBJECT_PACKS.packs) return;
+  wrap.innerHTML = '';
+  const ids = SUBJECT_ORDER.filter((id) => Object.hasOwn(SUBJECT_PACKS.packs, id));
+  if (!ids.length) return;
+  wrap.setAttribute('role', 'tablist');
+  for (const id of ids) {
+    const active = id === pack.id;
+    const a = document.createElement('a');
+    a.className = 'subj-pill' + (active ? ' active' : '');
+    a.href = subjectHref(id);
+    a.textContent = SUBJECT_LABELS[id];
+    a.dataset.subject = id;
+    a.setAttribute('role', 'tab');
+    a.setAttribute('aria-selected', String(active));
+    if (active) a.setAttribute('aria-current', 'page');
+    wrap.append(a);
+  }
 }
 
 // ---------------------------------------------------------------- course catalog
@@ -621,6 +665,7 @@ function showView(view) {
   state.view = view;
   document.body.classList.toggle('landing', PAGE_VIEWS.includes(view)); // hides the course header and settings
   if (view === 'landing') renderLanding(); // fresh mastered counts
+  renderSubjectSwitcher(); // hrefs depend on the route (catalog/progress/landing)
   $('landing-view').hidden = view !== 'landing';
   $('catalog-view').hidden = view !== 'catalog';
   $('notes-view').hidden = view !== 'notes';
