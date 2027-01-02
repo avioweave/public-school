@@ -151,9 +151,9 @@ courses above. Adds no new facts of its own.
 ## History/Social Science courses (`packs/history/`, `?pack=history`)
 
 A fifth subject pack by Virginia's 2023 History and Social Science Standards of Learning grade
-band, approved by the Virginia Board of Education April 20, 2023. Sourced live from VDOE's own
-published standards document; see [docs/SOURCES.md](docs/SOURCES.md). No GED Social Studies
-track yet (see Roadmap).
+band, approved by the Virginia Board of Education April 20, 2023, plus a GED Social Studies
+course. Sourced live from VDOE's own published standards document and GED Testing Service's own
+assessment guide; see [docs/SOURCES.md](docs/SOURCES.md).
 
 ### Elementary history/social science (K-5 Virginia SOL) — `va-sol-elementary`
 
@@ -177,6 +177,18 @@ and Government (the ancient roots of American constitutional government).
 
 Same idea as the other ladders: one rising climb strung from the three history courses above.
 Adds no new facts of its own.
+
+### GED Social Studies — `ged-social-studies`
+
+Reuses three Virginia high-school-tier items where the skill already overlaps (the ancient roots
+of American government, early explorers of the Americas, U.S. Indian policy and westward
+expansion), plus new items for Social Studies Practices and content domains the VA high-school
+bank doesn't cover on its own: reading an explicit detail from the First Amendment's text,
+distinguishing fact from opinion about the Emancipation Proclamation, reading a U.S. GDP growth
+table, opportunity cost, the 1930 Smoot-Hawley Tariff Act's cause-and-effect, an author's point of
+view in MLK's "Letter from Birmingham Jail," and a region defined by shared economic traits (the
+"Rust Belt"). Sourced live from GED Testing Service's own Assessment Guide for Educators: Social
+Studies; see [docs/SOURCES.md](docs/SOURCES.md).
 
 ## Electives pack — `packs/electives/` (`?pack=electives`)
 
@@ -205,8 +217,8 @@ typing course is built differently from every flashcard/quiz course in this repo
 ## Roadmap (not built yet)
 
 Per `PUBLIC-EDUCATION-PLAN.md`: Science and History/Social Science by VA SOL grade band are now
-live (this pass). Still open: the full GED 4-subject set (GED Science and GED Social Studies --
-Mathematical Reasoning and RLA are already built); a VA homeschool annual-assessment practice
+live (this pass), and all four GED subjects (Mathematical Reasoning, RLA, Science, Social Studies)
+are now built. Still open: a VA homeschool annual-assessment practice
 track (reading/language arts + math only, styled after a nationally-normed achievement test's
 format); cross-links to Blue Ridge Technical Center / CTE pathways already covered by sibling
 repos (automotive \u2192 `driving-school`, etc); and an "age mode" concept for the shared drill

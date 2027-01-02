@@ -29,18 +29,26 @@
       "order": 2,
       "art": null,
       "line": "One climb from Kindergarten to 12th grade. Start anywhere; it finds where you place."
+    },
+    {
+      "slug": "ged",
+      "title": "GED preparation",
+      "order": 3,
+      "art": null,
+      "line": "GED Social Studies, sourced live from GED Testing Service's own assessment targets."
     }
   ],
   "paths": [
     {
       "id": "history-study",
-      "title": "Virginia history/social science study aid, K-12",
-      "line": "The topics a K-12 student or an adult learner runs into across Virginia's History and Social Science Standards of Learning (study aid only; this does not issue any credential or satisfy any required assessment). No GED Social Studies track yet.",
+      "title": "Virginia history/social science study aid, K-12 and GED",
+      "line": "The topics a K-12 student, an adult learner or a GED candidate runs into across Virginia's History and Social Science Standards of Learning (study aid only; this does not issue any credential or satisfy any required assessment).",
       "courses": [
         "va-sol-elementary",
         "va-sol-middle",
         "va-sol-high",
-        "test-out-ladder"
+        "test-out-ladder",
+        "ged-social-studies"
       ]
     }
   ],
@@ -104,7 +112,7 @@
         "The Battle of Little Bighorn and westward expansion (VUS.10)",
         "Athenian democracy and the Roman Republic as foundations of American government (GOVT.1)"
       ],
-      "related": ["va-sol-middle", "test-out-ladder"],
+      "related": ["va-sol-middle", "test-out-ladder", "ged-social-studies"],
       "sources": [
         "Virginia Department of Education, History and Social Science Standards of Learning for Virginia Public Schools (approved April 20, 2023)"
       ],
@@ -127,6 +135,29 @@
       ],
       "related": ["va-sol-elementary", "va-sol-middle", "va-sol-high"],
       "sources": [
+        "Virginia Department of Education, History and Social Science Standards of Learning for Virginia Public Schools (approved April 20, 2023)"
+      ],
+      "art": false
+    },
+    {
+      "id": "ged-social-studies",
+      "title": "GED Social Studies",
+      "section": "curriculum",
+      "status": "building",
+      "group": "ged",
+      "summary": "Social Studies Practices (reading a primary-source detail, distinguishing fact from opinion, reading a data table, reasoning about cause and effect, reading an author's point of view) paired with civics/government, U.S. history, economics and geography content, reusing high-school-tier items where the skill already overlaps.",
+      "notes": "GED's own content split: approximately 50% Civics and Government, 20% U.S. History, 15% Economics, 15% Geography and the World, each item aligned to one Social Studies Practice (SSP.1-SSP.11) and one Content Topic. Reference codes fetched live from GED Testing Service's Assessment Guide for Educators: Social Studies. See docs/SOURCES.md.",
+      "cover": [
+        "A detail explicitly stated in the First Amendment's text (SSP.1.a)",
+        "Fact vs. opinion about the Emancipation Proclamation (SSP.7.a)",
+        "Reading a U.S. GDP growth table (SSP.10)",
+        "Opportunity cost on a farmer's choice between corn and soybeans (E.c.5)",
+        "Cause and effect: the 1930 Smoot-Hawley Tariff Act (SSP.3.a)",
+        "An author's point of view in MLK's \"Letter from Birmingham Jail\" (SSP.5.a)"
+      ],
+      "related": ["va-sol-high", "test-out-ladder"],
+      "sources": [
+        "GED Testing Service, Assessment Guide for Educators: Social Studies",
         "Virginia Department of Education, History and Social Science Standards of Learning for Virginia Public Schools (approved April 20, 2023)"
       ],
       "art": false

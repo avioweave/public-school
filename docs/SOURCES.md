@@ -334,4 +334,34 @@ Same source document, drawing on the high-school course standards:
 Adds no new facts: every item is the exact same object (same id, same SOL citation) reused from
 the elementary, middle or high-school course above, strung into one rising climb (stage 1 = K,
 stage 2 = Virginia Studies/US History I, stage 3 = 6-8, stage 4 = 9-12). See those three
-courses' entries above for sourcing. No GED Social Studies track exists in this pack yet.
+courses' entries above for sourcing.
+
+## GED Social Studies — `packs/history/courses/ged-social-studies/`
+
+Sourced live (fetched Jan 2027, not from memory) from GED Testing Service's own published
+**"Assessment Guide for Educators: Social Studies"** (current edition):
+https://ged.com/content/dam/websites/ged/resources/en/assessment-guide-for-educators-social-studies.pdf
+(fetched directly). Chapter 1/Appendix D of that guide lists the reference codes: each item
+aligns with one Social Studies Practice (SSP.1-SSP.11, e.g. SSP.1.a determine details explicitly
+stated in a primary source, SSP.10 read and interpret graphs/charts/data) and one Content Topic
+(CG.a-CG.f Civics and Government, USH.a-USH.h U.S. History, E.a-E.h Economics, G.a-G.d Geography
+and the World). Per the same guide, the test's own content split is approximately 50% Civics and
+Government, 20% U.S. History, 15% Economics, 15% Geography and the World.
+
+Three items are reused from the high-school bank (same question/answer, tagged with the GED
+Social Studies Practice and Content Topic codes whose skills they overlap): `hist-govt-foundations`
+(SSP.2.a, CG.a.1), `hist-vus-explorers` (SSP.2.b, USH.e), `hist-vus-littlebighorn` (SSP.3.a,
+USH.b.7). Eight items are written new for Social Studies Practices and content domains (including
+economics and geography, which the VA high-school sample doesn't touch at all) the high-school
+sample doesn't already cover:
+
+- **SSP.1.a, CG.d.1** — a detail explicitly stated in the First Amendment's own text.
+- **SSP.7.a, USH.c.1** — distinguishing fact from opinion (the Emancipation Proclamation).
+- **SSP.10, E.d.9** — reading a data table (U.S. annual GDP growth rates).
+- **E.c.5** — opportunity cost (a farmer's choice between corn and soybeans).
+- **SSP.3.a, E.d.11** — cause and effect in economic policy (the 1930 Smoot-Hawley Tariff Act).
+- **SSP.5.a, USH.d.3** — an author's point of view in a primary source (MLK's "Letter from
+  Birmingham Jail").
+- **G.c.1** — concepts of region and place (the "Rust Belt" as an economic/industrial region).
+- **CG.b.6** — separation of powers (Congress's war-declaring power vs. the President's
+  commander-in-chief role).
