@@ -1,4 +1,4 @@
-# Electives: Typing / Keyboarding Basics & Public Speaking Basics
+# Electives: Typing / Keyboarding Basics, Public Speaking Basics & Economics/Personal Finance Basics
 
 > **Working codename -- not yet confirmed by Lewis Moten.** Part of
 > [AvioWeave Public School](../../README.md) (working codename), scoped in
@@ -40,6 +40,15 @@ not around an assumed course catalog:
   public-speaking fundamentals (structure, audience awareness, delivery),
   cross-checked against Virginia's Community Colleges' published CST 100
   course description. See each course's `sources` for the exact citations.
+- **Economics and Personal Finance Basics** is different from the other
+  two: WCPS *does* publish a standalone "Economics and Personal Finance"
+  elective (course code 6120C, Grades 11-12, 1 credit, no prerequisite),
+  fetched live from the same High School Program of Studies PDF (page 22).
+  Every item quotes or closely paraphrases that real, published course
+  description and its graduation-requirement note (the board-approved CTE
+  credential requirement for students entering ninth grade 2013-14 or
+  later, plus this specific course's own state-approved industry-credential
+  requirement).
 
 ## Why typing is built differently (and the other course is not)
 
@@ -96,19 +105,32 @@ delivery modes, vocal and nonverbal delivery, managing speech anxiety,
 using visual aids well, and where WCPS's own published Program of Studies
 actually names "public speaking" as a skill taught.
 
+### Economics and Personal Finance Basics -- `economics-personal-finance`
+
+Seven flashcard/quiz items, all drawn from WCPS's own standalone
+Economics and Personal Finance course listing (6120C, Grades 11-12): the
+five roles it names (consumer, saver, investor, entrepreneur, active
+citizen), how economies and markets operate, the U.S. economy's global
+interconnection, human capital as your most valuable resource, the
+course's own code/grade-band/credit facts, and its graduation-requirement
+note (the board-approved CTE credential requirement plus this course's own
+state-approved industry-credential requirement).
+
 ## Tests
 
 ```sh
-npm test                                     # unit tests: this pack's manifest + both courses' facts and contracts
-npm run test:course -- typing-basics         # + the typing course's own browser suite (real keystroke capture)
+npm test                                          # unit tests: this pack's manifest + all three courses' facts and contracts
+npm run test:course -- typing-basics              # + the typing course's own browser suite (real keystroke capture)
 npm run test:course -- public-speaking-basics
-npm run test:all                             # everything, across every pack (math and electives)
+npm run test:course -- economics-personal-finance
+npm run test:all                                  # everything, across every pack
 ```
 
-`test/typing-basics.test.mjs` and `test/public-speaking-basics.test.mjs` are
-this pack's unit tests;
-`packs/electives/courses/typing-basics/course.browser.mjs` and
-`packs/electives/courses/public-speaking-basics/course.browser.mjs` are its
-browser suites. `scripts/test.mjs` discovers every pack's courses from each
-pack's own `courses/index.js` registry (not a hardcoded list), so `npm run
-test:all` exercises this pack automatically.
+`test/typing-basics.test.mjs`, `test/public-speaking-basics.test.mjs` and
+`test/economics-personal-finance.test.mjs` are this pack's unit tests;
+`packs/electives/courses/typing-basics/course.browser.mjs`,
+`packs/electives/courses/public-speaking-basics/course.browser.mjs` and
+`packs/electives/courses/economics-personal-finance/course.browser.mjs`
+are its browser suites. `scripts/test.mjs` discovers every pack's courses
+from each pack's own `courses/index.js` registry (not a hardcoded list),
+so `npm run test:all` exercises this pack automatically.

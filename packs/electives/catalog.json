@@ -29,16 +29,24 @@
       "order": 2,
       "art": null,
       "line": "Public-speaking fundamentals -- structure, audience awareness and delivery -- grounded in WCPS's own Theatre/Drama course descriptions plus general practice."
+    },
+    {
+      "slug": "economics-finance",
+      "title": "Economics & Personal Finance",
+      "order": 3,
+      "art": null,
+      "line": "WCPS's own standalone Economics and Personal Finance elective (6120C, Grades 11-12): the five roles it teaches, markets, the global economy, human capital, and the course's own graduation-requirement note."
     }
   ],
   "paths": [
     {
       "id": "electives-study",
       "title": "Electives skill practice",
-      "line": "A real typing-practice drill and public-speaking fundamentals, by way of WCPS's own published elective course descriptions (study aid only; this does not issue any credential).",
+      "line": "A real typing-practice drill, public-speaking fundamentals and economics/personal-finance basics, by way of WCPS's own published elective course descriptions (study aid only; this does not issue any credential).",
       "courses": [
         "typing-basics",
-        "public-speaking-basics"
+        "public-speaking-basics",
+        "economics-personal-finance"
       ]
     }
   ],
@@ -82,6 +90,29 @@
       "sources": [
         "Warren County Public Schools, 2026-27 Program of Studies (Theatre/Drama course descriptions, grades 6-12, which explicitly name 'public speaking' as a skill taught -- WCPS has no standalone Public Speaking elective)",
         "General public-speaking fundamentals (classical speech structure and purposes; cross-checked against VCCS CST 100 Principles of Public Speaking's published course description)"
+      ],
+      "art": false
+    },
+    {
+      "id": "economics-personal-finance",
+      "title": "Economics and Personal Finance Basics",
+      "section": "curriculum",
+      "status": "building",
+      "group": "economics-finance",
+      "summary": "WCPS's own standalone Economics and Personal Finance elective (6120C, Grades 11-12, 1 credit, no prerequisite): the five roles it names (consumer, saver, investor, entrepreneur, active citizen), how economies and markets operate, the U.S. economy's global interconnection, human capital as your most valuable resource, and the course's own graduation-requirement note.",
+      "notes": "",
+      "cover": [
+        "The five roles: consumer, saver, investor, entrepreneur, active citizen",
+        "How economies and markets operate",
+        "The U.S. economy's interconnection with the global economy",
+        "Human capital (knowledge and skills) as your most valuable resource",
+        "Course facts: 6120C, Grades 11-12, 1 credit, no prerequisite",
+        "The statewide board-approved CTE credential graduation requirement (students entering 9th grade 2013-14+)",
+        "The course's own state-approved industry credential requirement"
+      ],
+      "related": ["public-speaking-basics", "typing-basics"],
+      "sources": [
+        "Warren County Public Schools, 2026-27 High School Program of Studies (PDF), 'Economics and Personal Finance' course listing, page 22 (fetched live from wcpsva.org/programofstudies)"
       ],
       "art": false
     }
