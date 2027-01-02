@@ -14,17 +14,41 @@
 
 // ---- items: one thing to learn each, in teaching order --------------------
 export const ITEMS = [
-  { id: 'elem-k-counting', grade: 'K', sol: 'K.NS.1', label: 'Counting by tens and ones (K.NS.1)',
-    text: 'Kindergarten math (SOL K.NS.1) has students group objects into tens and leftover ones, then count by tens to find the total -- for example, 3 full groups of ten plus 6 leftover objects is 36 objects.',
-    question: 'A student counts 2 full groups of ten blocks, plus 7 single blocks left over. How many blocks are there in all?',
+  { id: 'elem-k-counting', grade: 'K', sol: 'K.NS.1', label: 'Counting blocks (K.NS.1)',
+    text: 'You will count blocks. First count a group of ten. Then count the extra ones. Add them together.',
+    question: 'You have 2 groups of ten blocks. You have 7 more blocks. How many blocks in all?',
     options: ['27', '72', '20', '9'], correct: 0,
-    detail: 'Grouping into tens: 2 tens is 20, plus 7 ones is 27 (SOL K.NS.1).' },
+    detail: '2 groups of ten is 20. 20 and 7 more is 27 (SOL K.NS.1).' },
 
-  { id: 'elem-k-shapes', grade: 'K', sol: 'K.MG.2', label: 'Naming plane figures (K.MG.2)',
-    text: 'Kindergarten math (SOL K.MG.2) has students identify and describe circles, triangles, squares and rectangles by their number of sides and vertices.',
-    question: 'Which plane figure has exactly 3 straight sides and 3 vertices?',
+  { id: 'elem-k-shapes', grade: 'K', sol: 'K.MG.2', label: 'Naming shapes (K.MG.2)',
+    text: 'You will look at a shape. Count its sides. Count its corners. Then name the shape.',
+    question: 'This shape has 3 sides and 3 corners. What shape is it?',
     options: ['Triangle', 'Square', 'Circle', 'Rectangle'], correct: 0,
-    detail: 'A triangle is the only one of these four figures with exactly 3 sides and 3 vertices (SOL K.MG.2).' },
+    detail: 'A triangle has 3 sides and 3 corners (SOL K.MG.2).' },
+
+  { id: 'elem-k-compare-groups', grade: 'K', sol: 'K.NS.2', label: 'Comparing groups (K.NS.2)',
+    text: 'You will look at two groups. Count each group. Find out which group has more.',
+    question: 'One group has 8 apples. One group has 5 apples. Which group has more?',
+    options: ['The group with 8', 'The group with 5', 'They are the same', 'Neither group'], correct: 0,
+    detail: '8 is more than 5, so the group with 8 apples has more (SOL K.NS.2).' },
+
+  { id: 'elem-k-compare-size', grade: 'K', sol: 'K.MG.1', label: 'Comparing size (K.MG.1)',
+    text: 'You will look at two things. Compare them. Tell which one is longer, shorter, heavier or lighter.',
+    question: 'A pencil is 6 inches long. A crayon is 3 inches long. Which one is longer?',
+    options: ['The pencil', 'The crayon', 'They are the same', 'Neither one'], correct: 0,
+    detail: '6 inches is longer than 3 inches, so the pencil is longer (SOL K.MG.1).' },
+
+  { id: 'elem-k-sorting', grade: 'K', sol: 'K.PS.1', label: 'Sorting objects (K.PS.1)',
+    text: 'You will look at a group of objects. Pick one way they are alike, like color or shape. Sort them into groups.',
+    question: 'You have red buttons and blue buttons. You want to sort them by color. How many groups will you make?',
+    options: ['2', '1', '4', '6'], correct: 0,
+    detail: 'Sorting by 2 colors makes 2 groups: one red group and one blue group (SOL K.PS.1).' },
+
+  { id: 'elem-k-calendar', grade: 'K', sol: 'K.MG.3', label: 'Days of the week (K.MG.3)',
+    text: 'You will look at a calendar. A calendar shows the days of the week. Count how many days are in one week.',
+    question: 'How many days are in one week?',
+    options: ['7', '5', '12', '30'], correct: 0,
+    detail: 'There are 7 days in one week (SOL K.MG.3).' },
 
   { id: 'elem-3-fractions', grade: '3', sol: '3.NS.3', label: 'Equivalent fractions (3.NS.3)',
     text: 'Grade 3 math (SOL 3.NS.3) has students represent and compare fractions using region, length and set models, including recognizing when two fractions name the same amount.',
@@ -94,7 +118,7 @@ function factPrompt(item, rng) {
   return {
     items: [item.id], label: item.label, topic: `Grade ${item.grade} math`,
     question: item.question, hint: 'Press 1-4.',
-    scene: { grade: item.grade }, answer: { type: 'choose', options },
+    scene: { grade: item.grade, itemId: item.id, label: item.label }, answer: { type: 'choose', options },
     text: item.options[item.correct], solution: right,
     check: (i) => ({ correct: i === right, expected: right, detail: item.detail })
   };
@@ -110,15 +134,35 @@ function el(name, attrs = {}) {
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
   return n;
 }
-function renderScene(container, scene, { size = 240, thumb = false } = {}) {
+// Real per-item diagrams live at art/items/<item-id>.png. When one exists for
+// this item it's shown instead of the plain colored badge; if the image is
+// missing (404) or hasn't landed yet, renderBadge() below is the fallback.
+function renderBadge(container, scene, s) {
   container.innerHTML = '';
-  if (!scene) return;
-  const s = thumb ? Math.min(size, 110) : size;
   const svg = el('svg', { viewBox: '0 0 120 120', width: s, height: s, role: 'img', 'aria-label': 'An elementary-math badge' });
   const color = GRADE_COLOR[scene.grade] || '#9aa7ad';
   svg.append(el('rect', { x: 20, y: 20, width: 80, height: 80, rx: 14, fill: '#1a1f2b' }));
   svg.append(el('circle', { cx: 60, cy: 60, r: 28, fill: color }));
   container.append(svg);
+}
+function renderScene(container, scene, { size = 240, thumb = false } = {}) {
+  container.innerHTML = '';
+  if (!scene) return;
+  const s = thumb ? Math.min(size, 110) : size;
+  if (scene.itemId) {
+    const img = document.createElement('img');
+    // Pack-relative, matching this pack's existing art/ convention (see
+    // packs/math/art/640|1280/*.webp for the course-cover images).
+    img.src = `packs/math/art/items/${scene.itemId}.png`;
+    img.alt = scene.label || 'Item diagram';
+    img.width = s; img.height = s;
+    img.style.width = `${s}px`; img.style.height = `${s}px`;
+    img.style.objectFit = 'contain';
+    img.onerror = () => renderBadge(container, scene, s);
+    container.append(img);
+    return;
+  }
+  renderBadge(container, scene, s);
 }
 
 // ---- the course -----------------------------------------------------------
@@ -128,15 +172,18 @@ export default {
   title: 'Elementary math (K-5 Virginia SOL)',
   summary: 'Counting and shapes through fractions, prime numbers and order of operations -- a sample across the K-5 Virginia Mathematics Standards of Learning (2023).',
   items: ITEMS,
-  pools: { all: ITEMS.map((i) => i.id) },
-  startSet: { all: 3 },
-  levels: [{ id: 'all', title: 'Elementary math', pool: 'all', single: true, make: (ctx) => makePrompt(ctx.pick('all'), ctx.rng) }],
+  pools: { all: ITEMS.map((i) => i.id), k: ITEMS.filter((i) => i.grade === 'K').map((i) => i.id) },
+  startSet: { all: 3, k: 3 },
+  levels: [
+    { id: 'all', title: 'Elementary math (all grades)', pool: 'all', single: true, make: (ctx) => makePrompt(ctx.pick('all'), ctx.rng) },
+    { id: 'k', title: 'Kindergarten only', pool: 'k', single: true, make: (ctx) => makePrompt(ctx.pick('k'), ctx.rng) }
+  ],
   autoLevel() { return this.levels[0]; },
   itemById: (id) => BY_ID.get(id) || null,
   gridLabel: (item) => ({ big: item.grade, small: item.sol }),
   intro(itemId) {
     const item = BY_ID.get(itemId);
-    return { title: item.label, text: item.text, scene: { grade: item.grade }, answer: item.options[item.correct] };
+    return { title: item.label, text: item.text, scene: { grade: item.grade, itemId: item.id, label: item.label }, answer: item.options[item.correct] };
   },
   renderScene,
   keysLine: 'Keys: 1-4 pick an answer \u00b7 ?: show the answer \u00b7 Esc: pause',
