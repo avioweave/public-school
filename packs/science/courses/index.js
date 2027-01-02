@@ -5,8 +5,9 @@ import vaSolElementary from './va-sol-elementary/index.js';
 import vaSolMiddle from './va-sol-middle/index.js';
 import vaSolHigh from './va-sol-high/index.js';
 import testOutLadder from './test-out-ladder/index.js';
+import gedScience from './ged-science/index.js';
 
-export const COURSES = [vaSolElementary, vaSolMiddle, vaSolHigh, testOutLadder];
+export const COURSES = [vaSolElementary, vaSolMiddle, vaSolHigh, testOutLadder, gedScience];
 
 // Courses shown only with ?dev in the address (work in progress).
 export const DEV_COURSES = [];

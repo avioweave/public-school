@@ -35,12 +35,13 @@
     {
       "id": "science-study",
       "title": "Virginia science study aid, K-12",
-      "line": "The topics a K-12 student or an adult learner runs into across Virginia's Science Standards of Learning (study aid only; this does not issue any credential or satisfy any required assessment). No GED Science track yet.",
+      "line": "The topics a K-12 student or an adult learner runs into across Virginia's Science Standards of Learning (study aid only; this does not issue any credential or satisfy any required assessment).",
       "courses": [
         "va-sol-elementary",
         "va-sol-middle",
         "va-sol-high",
-        "test-out-ladder"
+        "test-out-ladder",
+        "ged-science"
       ]
     }
   ],
@@ -131,6 +132,29 @@
       ],
       "related": ["va-sol-elementary", "va-sol-middle", "va-sol-high"],
       "sources": [
+        "Virginia Department of Education, Science Standards of Learning for Virginia Public Schools (2018)"
+      ],
+      "art": false
+    },
+    {
+      "id": "ged-science",
+      "title": "GED Science",
+      "section": "curriculum",
+      "status": "building",
+      "group": "by-band",
+      "summary": "Science Practices (describing a data set statistically, Punnett-square probability, independent/dependent variables, reasoning from data to a conclusion, reading a graph, applying a formula) paired with life, physical and Earth/space science content, reusing high-school-tier items where the skill already overlaps.",
+      "notes": "GED's own content split: 40% life science, 40% physical science, 20% Earth and space science, each item aligned to one Science Practice (SP.1-SP.8) and one Content Topic. Reference codes fetched live from GED Testing Service's Assessment Guide for Educators: Science (October 2020 edition), not from memory. See docs/SOURCES.md.",
+      "cover": [
+        "Describe a data set statistically: the mean of five reaction-time trials (SP.8.a)",
+        "Punnett-square probability: a Tt x Tt cross (SP.8.c)",
+        "Independent and dependent variables in a boiling-time experiment (SP.2.e)",
+        "Reasoning from data to a conclusion: wetland loss and flooding (SP.3.b)",
+        "Reading a non-textual presentation: the peak of a height-vs-time graph (SP.1.c)",
+        "Applying a formula from a scientific theory: speed = distance / time (SP.7.b)"
+      ],
+      "related": ["va-sol-high", "test-out-ladder"],
+      "sources": [
+        "GED Testing Service, Assessment Guide for Educators: Science (October 2020 edition)",
         "Virginia Department of Education, Science Standards of Learning for Virginia Public Schools (2018)"
       ],
       "art": false

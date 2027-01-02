@@ -32,9 +32,10 @@ page" course engine out of its aviation-only code; [Boating School](https://gith
 and [Driving School](https://github.com/avioweave/driving-school) proved it generalizes to
 unrelated subjects. This repo is a planned academic-study-aid family, scoped in
 `avioweave/avioweave`'s `PUBLIC-EDUCATION-PLAN.md`: Math, Reading/Language Arts, Electives,
-Science and History/Social Science are now live; the full GED 4-subject set (only
-Mathematical Reasoning and RLA exist so far) and a VA homeschool-annual-assessment practice
-track are still queued next. Reading/Language Arts was the second subject built because
+Science and History/Social Science are now live; the full GED 4-subject set (Mathematical
+Reasoning, RLA and Science exist so far; Social Studies still queued) and a VA
+homeschool-annual-assessment practice track are still queued next. Reading/Language Arts was the
+second subject built because
 Virginia's homeschool annual-assessment exemption (Code of Virginia \u00a7 22.1-254.1)
 requires a nationally-normed achievement test or evaluator letter covering core subjects, and
 reading/language arts plus math are exactly those two core subjects. Electives (section 8 of the
@@ -120,10 +121,10 @@ subject-verb/pronoun agreement, word meaning in context, standard English conven
 ## Science courses (`packs/science/`, `?pack=science`)
 
 Same engine, same pattern, a fourth subject pack by Virginia's 2018 Science Standards of
-Learning grade band. Sourced live from the Virginia Department of Education's own published
-Science SOL and curriculum framework documents; see
-[docs/SOURCES.md](docs/SOURCES.md) for the exact codes and documents used. No GED Science
-track yet (see Roadmap).
+Learning grade band, plus a GED Science track. Sourced live from the Virginia Department of
+Education's own published Science SOL and curriculum framework documents, and from GED Testing
+Service's own published Assessment Guide for Educators: Science; see
+[docs/SOURCES.md](docs/SOURCES.md) for the exact codes and documents used.
 
 ### Elementary science (K-5 Virginia SOL) — `va-sol-elementary`
 

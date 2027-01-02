@@ -8,7 +8,7 @@
     "product": "Public School"
   },
   "tagline": "A free study aid for what Virginia's Science Standards of Learning actually expect -- pick a band and drill it until it sticks.",
-  "description": "A study aid (not a substitute for school, a diploma, the GED exam, or any required assessment) covering Virginia's 2018 Science Standards of Learning by grade band (K-5, 6-8, 9-12: Earth Science, Biology, Chemistry and Physics), plus a cross-grade test-out ladder that finds where you place. Sourced live from the Virginia Department of Education's own published standards and curriculum framework documents; every item cites its real standard code. No GED Science track yet (see README roadmap).",
+  "description": "A study aid (not a substitute for school, a diploma, the GED exam, or any required assessment) covering Virginia's 2018 Science Standards of Learning by grade band (K-5, 6-8, 9-12: Earth Science, Biology, Chemistry and Physics), a cross-grade test-out ladder that finds where you place, and a GED Science track covering its Science Practices (SP.1-SP.8) paired with life, physical and Earth/space science content. Sourced live from the Virginia Department of Education and GED Testing Service's own published documents; every item cites its real standard or assessment-target code.",
   "palette": {
     "--bg": "#07202a",
     "--panel": "#0d313f",
@@ -42,7 +42,7 @@
     },
     {
       "what": "Item content",
-      "who": "Written for this pack from the VDOE 2018 Science Standards of Learning and Science Standards of Learning Curriculum Framework documents"
+      "who": "Written for this pack from the VDOE 2018 Science Standards of Learning and Science Standards of Learning Curriculum Framework documents, and the GED Testing Service Assessment Guide for Educators: Science"
     }
   ],
   "docs": "https://github.com/avioweave/public-school/blob/main/docs/BUILD-YOUR-OWN.md",

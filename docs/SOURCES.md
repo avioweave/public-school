@@ -256,7 +256,31 @@ Biology BIO.x, Chemistry CH.x, Physics PH.x):
 Adds no new facts: every item is the exact same object (same id, same SOL citation) reused from
 the elementary, middle or high-school course above, strung into one rising climb (stage 1 = K,
 stage 2 = 3-5, stage 3 = 6-8, stage 4 = 9-12). See those three courses' entries above for
-sourcing. No GED Science track exists in this pack yet.
+sourcing.
+
+## GED Science — `packs/science/courses/ged-science/`
+
+Sourced live (fetched Jan 2027, not from memory) from GED Testing Service's own published
+**"Assessment Guide for Educators: Science"** (October 2020 edition):
+https://ged.com/content/dam/websites/ged/resources/en/assessment-guide-for-educators-science.pdf.
+Chapter 1/Appendix C of that guide lists the reference codes: each item aligns with one Science
+Practice (SP.1-SP.8, e.g. SP.8.a describe a data set statistically, SP.8.c determine probability
+of events) and one Content Topic (L.a-L.f life science, P.a-P.c physical science, ES.a-ES.c Earth
+and space science). Per the same guide, the test's own content split is 40% life science, 40%
+physical science, 20% Earth and space science.
+
+Four items are reused from the high-school bank (same question/answer, tagged with the GED
+Science Practice and Content Topic codes whose skills they overlap): `sci-bio-photosynthesis`
+(SP.7.a, L.b.1), `sci-bio-dna` (SP.7.a, L.e.1), `sci-bio-natural-selection` (SP.7.a, L.f.2),
+`sci-ph-newton` (SP.7.a, P.b.2). Six items are written new for Science Practices the high-school
+sample doesn't already cover:
+
+- **SP.8.a** — describing a data set statistically (mean of five reaction-time trials).
+- **SP.8.c** — probability of events via a Punnett square (a Tt x Tt cross).
+- **SP.2.e** — identifying independent and dependent variables (a boiling-time experiment).
+- **SP.3.b** — reasoning from data or evidence to a conclusion (wetland loss and flooding).
+- **SP.1.c** — understanding a non-textual presentation (the peak of a height-vs-time graph).
+- **SP.7.b** — applying a formula from a scientific theory (speed = distance / time).
 
 ## Elementary history/social science (K-5 Virginia SOL) — `packs/history/courses/va-sol-elementary/`
 
