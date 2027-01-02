@@ -19,7 +19,9 @@
     "--l-bg": "#fbf7f1",
     "--l-card": "#ffffff",
     "--l-line": "#e6d7c2",
-    "--l-accent": "#a85f16"
+    "--l-accent": "#a85f16",
+    "--l-text": "#241709",
+    "--l-muted": "#8a6d4d"
   },
   "catalog": "catalog.json",
   "courses": "courses/index.js",
